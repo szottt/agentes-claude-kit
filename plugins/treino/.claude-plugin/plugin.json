@@ -1,0 +1,8 @@
+{
+  "name": "treino",
+  "version": "1.0.0",
+  "description": "Treino (apps de exercício): catálogo, estrutura de programa, fundamento científico, validação e segurança da prescrição.",
+  "author": {
+    "name": "Igor Szot"
+  }
+}

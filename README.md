@@ -1,7 +1,7 @@
 # Agentes para o Claude Code
 
-Este kit é a versão genérica dos agentes que uso no meu app. São 19 especialistas em cinco times. Os de design,
-UX e segurança **só leem e opinam**; os de homologação rodam verificações no ambiente local. Quem implementa é
+Este kit é a versão genérica dos agentes que uso no meu app. São 35 especialistas em nove times. Quase todos
+**só leem e opinam**; os de homologação rodam verificações no ambiente local e o curador de vídeos grava só a lista de candidatos. Quem implementa é
 sempre o Claude principal, que junta as respostas.
 
 ## Os times
@@ -35,6 +35,38 @@ sempre o Claude principal, que junta as respostas.
 | `analytics-architect` | Entra **antes** de qualquer indicador ou gráfico: fórmula, fonte, janela, fuso, um número por conceito e regra de baixa amostragem (k). |
 | `data-engineer` | Consulta pesada, agregação diária, índices, retenção, cache e qualidade de dados (horário do aparelho, sincronização, histórico editado). |
 
+### 📝 Conteúdo
+| Agente | Papel |
+|---|---|
+| `content-lead` | Tom de voz, guia de linguagem, consolida os revisores. |
+| `ux-writer` | Botões, erros, estados vazios, confirmações, onboarding. |
+| `privacy-communication-reviewer` | Política, consentimentos e avisos sobre dados. |
+| `product-consistency-reviewer` | O texto promete o que o produto faz de verdade? |
+
+### 🛠️ Engenharia e operação
+| Agente | Papel |
+|---|---|
+| `frontend-architect` | Build, cache, CSP, PWA e desempenho. |
+| `qa-automation-architect` | Testes: velocidade, instabilidade e lacunas. |
+| `release-sre` | Publicação segura, reversão, backup e alertas. |
+| `ai-ops-reviewer` | Função de IA: contrato, custo, cotas, falhas e privacidade. |
+
+### 📈 Produto
+| Agente | Papel |
+|---|---|
+| `growth-monetization` | Retenção, planos e cobrança, com evidência de usuário. |
+| `video-curator` | Propõe vídeos para um catálogo e confere que podem ser incorporados. |
+
+### 🏋️ Treino (para apps de exercício)
+| Agente | Papel |
+|---|---|
+| `training-exercise-curator` | Catálogo, nomes e sinônimos de exercícios. |
+| `training-knowledge-engineer` | Ingestão e organização de referências. |
+| `training-program-architect` | Estrutura de programas, explicando cada decisão. |
+| `training-science-reviewer` | Evidência × opinião, sem inventar estudo. |
+| `training-plan-validator` | Regras testáveis sobre uma ficha. |
+| `training-safety-reviewer` | Quando parar e pedir avaliação profissional. |
+
 ### ✅ Homologação (antes de publicar)
 | Agente | Papel |
 |---|---|
@@ -54,7 +86,7 @@ No Claude Code:
 /plugin install design@agentes-claude-kit
 ```
 
-Troque `design` por `ux`, `seguranca` ou `homologacao` para os outros pacotes. Instale só os que fizerem sentido.
+Troque `design` por `ux`, `conteudo`, `seguranca`, `dados`, `engenharia`, `produto`, `treino` ou `homologacao` para os outros pacotes. Instale só os que fizerem sentido.
 Sugestão para começar: `ux` + `design`. Se o app tem login e banco, adicione `seguranca`.
 
 **Para adaptar ao seu projeto**, os agentes precisam estar dentro dele: copie os arquivos de

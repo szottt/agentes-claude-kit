@@ -4,7 +4,7 @@
     "name": "Igor Szot"
   },
   "metadata": {
-    "description": "Agentes consultores para o Claude Code: design, UX, segurança, dados e homologação de apps."
+    "description": "Agentes para o Claude Code: design, UX, conteúdo, segurança, dados, engenharia, produto, treino e homologação de apps."
   },
   "plugins": [
     {
@@ -18,6 +18,11 @@
       "description": "UX/UI: navegação, uso no celular e revisão visual com acessibilidade."
     },
     {
+      "name": "conteudo",
+      "source": "./plugins/conteudo",
+      "description": "Conteúdo: tom de voz, microtextos, comunicação de privacidade e consistência entre texto e produto."
+    },
+    {
       "name": "seguranca",
       "source": "./plugins/seguranca",
       "description": "Segurança: liderança, banco (Postgres/Supabase), AppSec e testes de segurança."
@@ -26,6 +31,21 @@
       "name": "dados",
       "source": "./plugins/dados",
       "description": "Dados: métricas confiáveis com privacidade em amostra pequena e engenharia de dados para estatísticas."
+    },
+    {
+      "name": "engenharia",
+      "source": "./plugins/engenharia",
+      "description": "Engenharia e operação: front-end sem framework, testes automatizados, publicação segura e confiabilidade de IA."
+    },
+    {
+      "name": "produto",
+      "source": "./plugins/produto",
+      "description": "Produto: retenção e cobrança, e curadoria de vídeos para um catálogo."
+    },
+    {
+      "name": "treino",
+      "source": "./plugins/treino",
+      "description": "Treino (apps de exercício): catálogo, estrutura de programa, fundamento científico, validação e segurança da prescrição."
     },
     {
       "name": "homologacao",

@@ -1,0 +1,8 @@
+{
+  "name": "produto",
+  "version": "1.0.0",
+  "description": "Produto: retenção e cobrança, e curadoria de vídeos para um catálogo.",
+  "author": {
+    "name": "Igor Szot"
+  }
+}

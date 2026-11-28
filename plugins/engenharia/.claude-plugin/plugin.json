@@ -1,0 +1,8 @@
+{
+  "name": "engenharia",
+  "version": "1.0.0",
+  "description": "Engenharia e operação: front-end sem framework, testes automatizados, publicação segura e confiabilidade de IA.",
+  "author": {
+    "name": "Igor Szot"
+  }
+}
