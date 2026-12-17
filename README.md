@@ -1,6 +1,6 @@
 # Agentes para o Claude Code
 
-Este kit é a versão genérica dos agentes que uso no meu app. São 35 especialistas em nove times. Quase todos
+Este kit é a versão genérica dos agentes que uso no meu app. São 29 especialistas em oito times. Quase todos
 **só leem e opinam**; os de homologação rodam verificações no ambiente local e o curador de vídeos grava só a lista de candidatos. Quem implementa é
 sempre o Claude principal, que junta as respostas.
 
@@ -57,16 +57,6 @@ sempre o Claude principal, que junta as respostas.
 | `growth-monetization` | Retenção, planos e cobrança, com evidência de usuário. |
 | `video-curator` | Propõe vídeos para um catálogo e confere que podem ser incorporados. |
 
-### 🏋️ Treino (para apps de exercício)
-| Agente | Papel |
-|---|---|
-| `training-exercise-curator` | Catálogo, nomes e sinônimos de exercícios. |
-| `training-knowledge-engineer` | Ingestão e organização de referências. |
-| `training-program-architect` | Estrutura de programas, explicando cada decisão. |
-| `training-science-reviewer` | Evidência × opinião, sem inventar estudo. |
-| `training-plan-validator` | Regras testáveis sobre uma ficha. |
-| `training-safety-reviewer` | Quando parar e pedir avaliação profissional. |
-
 ### ✅ Homologação (antes de publicar)
 | Agente | Papel |
 |---|---|
@@ -86,7 +76,7 @@ No Claude Code:
 /plugin install design@agentes-claude-kit
 ```
 
-Troque `design` por `ux`, `conteudo`, `seguranca`, `dados`, `engenharia`, `produto`, `treino` ou `homologacao` para os outros pacotes. Instale só os que fizerem sentido.
+Troque `design` por `ux`, `conteudo`, `seguranca`, `dados`, `engenharia`, `produto` ou `homologacao` para os outros pacotes. Instale só os que fizerem sentido.
 Sugestão para começar: `ux` + `design`. Se o app tem login e banco, adicione `seguranca`.
 
 **Para adaptar ao seu projeto**, os agentes precisam estar dentro dele: copie os arquivos de

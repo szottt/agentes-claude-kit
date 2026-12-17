@@ -16,7 +16,7 @@ clareza de botões e ações, fluxos de cadastro e uso, consistência entre mód
 - O usuário entende de imediato o que fazer? Há etapa desnecessária?
 - A informação mais importante está em evidência? Dá para resolver com menos toques?
 - Estamos misturando funcionalidades que deveriam ficar separadas?
-- A navegação funciona no contexto real de uso ([CONTEXTO: ex. no meio do treino, na rua, com pressa])?
+- A navegação funciona no contexto real de uso ([CONTEXTO: ex. na rua, com pressa, com uma mão só])?
 - Existe jeito mais simples? Funciona para quem tem pouca familiaridade com tecnologia?
 
 ## Diretrizes

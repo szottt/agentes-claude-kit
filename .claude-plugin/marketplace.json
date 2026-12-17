@@ -4,7 +4,7 @@
     "name": "Igor Szot"
   },
   "metadata": {
-    "description": "Agentes para o Claude Code: design, UX, conteúdo, segurança, dados, engenharia, produto, treino e homologação de apps."
+    "description": "Agentes para o Claude Code: design, UX, conteúdo, segurança, dados, engenharia, produto e homologação de apps."
   },
   "plugins": [
     {
@@ -41,11 +41,6 @@
       "name": "produto",
       "source": "./plugins/produto",
       "description": "Produto: retenção e cobrança, e curadoria de vídeos para um catálogo."
-    },
-    {
-      "name": "treino",
-      "source": "./plugins/treino",
-      "description": "Treino (apps de exercício): catálogo, estrutura de programa, fundamento científico, validação e segurança da prescrição."
     },
     {
       "name": "homologacao",
