@@ -2,7 +2,7 @@
 <html lang="pt-BR">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>AGENTES CLAUDE KIT — 35 Especialistas · Apresentação Interativa</title>
   <meta name="description" content="Apresentação interativa do agentes-claude-kit: 35 agentes especialistas em 9 times para o Claude Code. Quase todos só leem e opinam; um só implementa; a decisão é sua." />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
@@ -11,40 +11,33 @@
   <style>
     /* ========================================================================
        AGENTES CLAUDE KIT — APRESENTAÇÃO CINEMATOGRÁFICA INTERATIVA
-       13 Slides · 5 Atos · Identidade Oficina do Ferrinho + HUD + Simuladores
+       13 Slides · 5 Atos · Oficina dos Agentes · Desktop & Mobile-First
        ======================================================================== */
     :root {
       --bg-void: #07080b;
       --bg-deep: #0b0e16;
-      --bg-surface: rgba(20, 24, 35, 0.80);
-      --bg-surface-strong: rgba(18, 22, 32, 0.95);
+      --bg-surface: rgba(20, 24, 35, 0.82);
+      --bg-surface-strong: rgba(16, 20, 30, 0.96);
       --border-subtle: rgba(255, 255, 255, 0.09);
       --border-bright: rgba(255, 255, 255, 0.21);
       --ink-primary: #f2f4f8;
       --ink-secondary: #a1a8ba;
       --ink-muted: #6e7588;
 
-      /* Paleta oficial */
-      --bt-blue: #2e6def;
-      --bt-mint: #34d399;
-      --bt-coral: #ff6b5e;
-      --bt-purple: #8654f2;
-      --bt-brasa: #f97316;
-      --bt-pink: #d5307c;
-      --bt-emerald: #06855f;
-      --bt-warn: #fbbf24;
-      --bt-danger: #f87171;
-      --bt-sky: #5cb8ff;
+      --c-blue: #2e6def;
+      --c-mint: #34d399;
+      --c-coral: #ff6b5e;
+      --c-purple: #8654f2;
+      --c-amber: #f97316;
+      --c-pink: #d5307c;
+      --c-emerald: #06855f;
+      --c-warn: #fbbf24;
+      --c-sky: #5cb8ff;
 
       /* Cores dinâmicas do Ato/Slide atual */
       --act-accent: #2e6def;
       --act-accent-2: #34d399;
       --act-glow: rgba(46, 109, 239, 0.24);
-
-      /* Variáveis do SVG oficial do Ferrinho */
-      --accent: #2e6def;
-      --accent2: #34d399;
-      --danger: #ff6b5e;
 
       --font-display: 'Oswald', -apple-system, BlinkMacSystemFont, sans-serif;
       --font-serif: 'Instrument Serif', Georgia, serif;
@@ -72,7 +65,7 @@
     }
 
     ::selection { background: var(--act-accent); color: #fff; }
-    code, pre { user-select: text; }
+    code, pre, .code-box { user-select: text; }
 
     /* ========================================================================
        ATMOSFERA: FILM GRAIN & CURSOR AURA
@@ -107,25 +100,26 @@
 
     .hud-top {
       position: fixed; top: 0; left: 0; right: 0; height: 52px; z-index: 500;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 0 var(--pad-x);
-      background: linear-gradient(180deg, rgba(7, 8, 11, 0.90) 0%, rgba(7, 8, 11, 0) 100%);
+      background: linear-gradient(180deg, rgba(7, 8, 11, 0.92) 0%, rgba(7, 8, 11, 0) 100%);
     }
 
     .hud-brand {
-      display: flex; align-items: center; gap: 11px;
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.14em;
+      display: flex; align-items: center; gap: 10px; min-width: 0;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.13em;
       text-transform: uppercase; color: var(--ink-secondary);
     }
+    .hud-brand-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .hud-pulse {
-      width: 7px; height: 7px; border-radius: 50%;
+      width: 7px; height: 7px; border-radius: 50%; flex-shrink: 0;
       background: var(--act-accent-2); box-shadow: 0 0 12px var(--act-accent-2);
       animation: pulseDot 2.4s ease-in-out infinite;
     }
     @keyframes pulseDot { 0%, 100% { transform: scale(1); opacity: 1; } 50% { transform: scale(1.45); opacity: 0.55; } }
 
     .hud-act-pill {
-      display: inline-flex; align-items: center; gap: 8px;
+      display: inline-flex; align-items: center; gap: 8px; flex-shrink: 0;
       padding: 4px 11px; border-radius: 999px;
       border: 1px solid var(--border-subtle);
       background: rgba(255, 255, 255, 0.04);
@@ -134,13 +128,13 @@
     }
     .hud-act-pill .act-code { color: var(--act-accent-2); font-weight: 700; }
 
-    .hud-controls { display: flex; align-items: center; gap: 7px; }
+    .hud-controls { display: flex; align-items: center; gap: 7px; flex-shrink: 0; }
     .hud-btn {
-      height: 29px; padding: 0 10px; border-radius: 6px;
+      height: 30px; padding: 0 10px; border-radius: 6px;
       border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.04);
       color: var(--ink-secondary); font-family: var(--font-mono); font-size: 10.5px;
       letter-spacing: 0.07em; display: inline-flex; align-items: center; gap: 6px;
-      cursor: pointer; transition: all 0.22s ease;
+      cursor: pointer; transition: all 0.22s ease; white-space: nowrap;
     }
     .hud-btn:hover, .hud-btn.is-on {
       border-color: var(--act-accent); color: var(--ink-primary);
@@ -153,17 +147,17 @@
 
     .hud-bottom {
       position: fixed; bottom: 0; left: 0; right: 0; height: 50px; z-index: 500;
-      display: flex; align-items: center; justify-content: space-between;
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
       padding: 0 var(--pad-x);
-      background: linear-gradient(0deg, rgba(7, 8, 11, 0.92) 0%, rgba(7, 8, 11, 0) 100%);
+      background: linear-gradient(0deg, rgba(7, 8, 11, 0.94) 0%, rgba(7, 8, 11, 0) 100%);
     }
     .hud-meta-left {
-      display: flex; align-items: center; gap: 14px;
+      display: flex; align-items: center; gap: 12px; min-width: 0;
       font-family: var(--font-mono); font-size: 11px; color: var(--ink-secondary);
     }
-    .hud-counter { color: var(--ink-primary); font-weight: 700; font-variant-numeric: tabular-nums; }
+    .hud-counter { color: var(--ink-primary); font-weight: 700; font-variant-numeric: tabular-nums; flex-shrink: 0; }
 
-    .hud-dots { display: flex; align-items: center; gap: 5px; }
+    .hud-dots { display: flex; align-items: center; gap: 5px; flex-shrink: 0; }
     .hud-dot {
       width: 14px; height: 4px; border-radius: 99px; border: 0;
       background: rgba(255, 255, 255, 0.16); cursor: pointer;
@@ -172,22 +166,23 @@
     .hud-dot:hover { background: rgba(255, 255, 255, 0.45); }
     .hud-dot.active { width: 30px; background: var(--act-accent-2); box-shadow: 0 0 10px var(--act-accent-2); }
 
-    .hud-nav-btns { display: flex; align-items: center; gap: 6px; }
+    .hud-nav-btns { display: flex; align-items: center; gap: 6px; flex-shrink: 0; }
     .nav-btn {
-      width: 34px; height: 30px; border-radius: 6px;
+      width: 36px; height: 32px; border-radius: 7px;
       border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.05);
-      color: var(--ink-primary); font-size: 14px; cursor: pointer;
+      color: var(--ink-primary); font-size: 15px; cursor: pointer;
       display: grid; place-items: center; transition: all 0.2s ease;
     }
     .nav-btn:hover:not(:disabled) { border-color: var(--act-accent); background: rgba(46, 109, 239, 0.22); }
     .nav-btn:disabled { opacity: 0.28; cursor: not-allowed; }
 
     .toast-copy {
-      position: fixed; bottom: 64px; left: 50%; transform: translateX(-50%) translateY(16px);
-      z-index: 950; padding: 9px 16px; border-radius: 999px;
-      background: rgba(16, 24, 38, 0.96); border: 1px solid var(--bt-mint);
-      color: var(--bt-mint); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
-      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none;
+      position: fixed; bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+      left: 50%; transform: translateX(-50%) translateY(16px);
+      z-index: 950; padding: 9px 16px; border-radius: 999px; max-width: calc(100vw - 32px);
+      background: rgba(16, 24, 38, 0.97); border: 1px solid var(--c-mint);
+      color: var(--c-mint); font-family: var(--font-mono); font-size: 11.5px; font-weight: 600;
+      text-align: center; box-shadow: 0 12px 30px rgba(0, 0, 0, 0.55); opacity: 0; pointer-events: none;
       transition: opacity 0.22s ease, transform 0.28s var(--ease-out-expo);
     }
     .toast-copy.show { opacity: 1; transform: translateX(-50%) translateY(0); }
@@ -208,7 +203,7 @@
       text-transform: uppercase; color: var(--act-accent-2); margin-bottom: 10px;
     }
     .act-banner-title {
-      font-family: var(--font-display); font-size: clamp(32px, 5vw, 62px);
+      font-family: var(--font-display); font-size: clamp(28px, 5vw, 62px);
       text-transform: uppercase; letter-spacing: 0.04em; color: #fff; text-align: center;
       padding: 0 24px;
     }
@@ -224,7 +219,7 @@
       display: flex; flex-direction: column;
       background: var(--bg-deep);
       opacity: 0; pointer-events: none; visibility: hidden;
-      transition: opacity 0.6s var(--ease-out-expo), transform 0.68s var(--ease-out-expo), clip-path 0.66s var(--ease-out-expo);
+      transition: opacity 0.58s var(--ease-out-expo), transform 0.65s var(--ease-out-expo), clip-path 0.62s var(--ease-out-expo);
       overflow: hidden;
     }
     .slide[data-transition="depth"] { transform: scale(0.95) translateY(14px); }
@@ -253,19 +248,19 @@
     .slide-inner {
       position: relative; z-index: 2;
       width: 100%; max-width: 1340px; height: 100%;
-      margin: 0 auto; display: flex; flex-direction: column; gap: clamp(10px, 1.6vh, 18px);
+      margin: 0 auto; display: flex; flex-direction: column; gap: clamp(10px, 1.5vh, 18px);
       min-height: 0;
     }
 
     [data-stagger] {
       opacity: 0; transform: translateY(16px);
-      transition: opacity 0.6s var(--ease-out-expo), transform 0.68s var(--ease-out-expo);
+      transition: opacity 0.58s var(--ease-out-expo), transform 0.65s var(--ease-out-expo);
     }
     .slide.active [data-stagger] { opacity: 1; transform: translateY(0); }
-    .slide.active [data-stagger="1"] { transition-delay: 0.07s; }
-    .slide.active [data-stagger="2"] { transition-delay: 0.18s; }
-    .slide.active [data-stagger="3"] { transition-delay: 0.28s; }
-    .slide.active [data-stagger="4"] { transition-delay: 0.38s; }
+    .slide.active [data-stagger="1"] { transition-delay: 0.06s; }
+    .slide.active [data-stagger="2"] { transition-delay: 0.16s; }
+    .slide.active [data-stagger="3"] { transition-delay: 0.26s; }
+    .slide.active [data-stagger="4"] { transition-delay: 0.36s; }
 
     /* ========================================================================
        TIPOGRAFIA E CABEÇALHOS
@@ -274,11 +269,11 @@
       display: flex; align-items: flex-end; justify-content: space-between; gap: 18px;
       flex-shrink: 0;
     }
-    .slide-header-copy { max-width: 880px; }
+    .slide-header-copy { max-width: 880px; min-width: 0; }
 
     .eyebrow {
       font-family: var(--font-mono); font-size: 11px; font-weight: 600;
-      letter-spacing: 0.16em; text-transform: uppercase;
+      letter-spacing: 0.15em; text-transform: uppercase;
       color: var(--act-accent-2); margin-bottom: 5px;
     }
     .slide-title {
@@ -291,7 +286,7 @@
       text-transform: none; color: var(--act-accent-2); letter-spacing: 0;
     }
     .slide-subtitle {
-      margin-top: 6px; font-size: clamp(12.5px, 1.2vw, 15px);
+      margin-top: 6px; font-size: clamp(12.5px, 1.18vw, 15px);
       line-height: 1.48; color: var(--ink-secondary); max-width: 780px;
     }
 
@@ -316,7 +311,7 @@
     .panel {
       background: var(--bg-surface); border: 1px solid var(--border-subtle);
       border-radius: 12px; padding: clamp(13px, 1.5vw, 20px);
-      backdrop-filter: blur(12px); min-height: 0;
+      backdrop-filter: blur(12px); min-height: 0; min-width: 0;
       display: flex; flex-direction: column;
     }
     .panel-header {
@@ -332,7 +327,6 @@
     .grid-3 { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 13px; flex: 1; min-height: 0; }
     .grid-4 { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 10px; }
     .split-60-40 { display: grid; grid-template-columns: 1.32fr 1fr; gap: 15px; flex: 1; min-height: 0; }
-    .split-40-60 { display: grid; grid-template-columns: 1fr 1.32fr; gap: 15px; flex: 1; min-height: 0; }
     .split-48-52 { display: grid; grid-template-columns: 0.95fr 1.05fr; gap: 16px; flex: 1; min-height: 0; }
 
     .badge {
@@ -358,10 +352,6 @@
       transition: transform 0.22s var(--ease-out-expo), box-shadow 0.25s ease;
     }
     .cta-ignite:hover { transform: translateY(-2px); box-shadow: 0 14px 34px var(--act-glow); }
-    .cta-ignite.coral {
-      background: linear-gradient(135deg, #ff6b5e, #dc2626);
-      box-shadow: 0 10px 28px rgba(255, 107, 94, 0.32);
-    }
 
     .btn-ghost {
       display: inline-flex; align-items: center; gap: 8px;
@@ -372,11 +362,13 @@
       transition: all 0.2s ease;
     }
     .btn-ghost:hover { border-color: var(--act-accent-2); color: var(--act-accent-2); background: rgba(52, 211, 153, 0.08); }
+
     .btn-copy {
-      padding: 5px 10px; border-radius: 6px; cursor: pointer;
+      padding: 6px 11px; border-radius: 6px; cursor: pointer;
       border: 1px solid rgba(52, 211, 153, 0.4); background: rgba(52, 211, 153, 0.12);
       color: #6ee7b7; font-family: var(--font-mono); font-size: 10.5px; font-weight: 600;
       letter-spacing: 0.06em; text-transform: uppercase; transition: all 0.18s ease;
+      white-space: nowrap;
     }
     .btn-copy:hover { background: rgba(52, 211, 153, 0.24); color: #fff; }
 
@@ -396,12 +388,12 @@
     .insight-card {
       padding: 12px 14px; border-radius: 10px;
       background: rgba(255, 255, 255, 0.028); border: 1px solid var(--border-subtle);
-      border-left: 3px solid var(--act-accent);
+      border-left: 3px solid var(--act-accent); min-width: 0;
     }
-    .insight-card.mint { border-left-color: var(--bt-mint); }
-    .insight-card.coral { border-left-color: var(--bt-coral); }
-    .insight-card.warn { border-left-color: var(--bt-warn); }
-    .insight-card.purple { border-left-color: var(--bt-purple); }
+    .insight-card.mint { border-left-color: var(--c-mint); }
+    .insight-card.coral { border-left-color: var(--c-coral); }
+    .insight-card.warn { border-left-color: var(--c-warn); }
+    .insight-card.purple { border-left-color: var(--c-purple); }
     .insight-stat {
       font-family: var(--font-mono); font-size: 10.5px; font-weight: 700;
       color: var(--act-accent-2); text-transform: uppercase; letter-spacing: 0.08em;
@@ -413,7 +405,7 @@
       font-family: var(--font-mono); font-size: 11.8px; line-height: 1.62;
       padding: 12px 14px; border-radius: 9px;
       background: #080b12; border: 1px solid rgba(255, 255, 255, 0.09);
-      color: #d6e0f0; white-space: pre-wrap; overflow-wrap: anywhere;
+      color: #d6e0f0; white-space: pre-wrap; overflow-wrap: anywhere; word-break: break-word;
     }
     .scroll-region {
       overflow-y: auto; min-height: 0; flex: 1;
@@ -422,9 +414,9 @@
     .scroll-region::-webkit-scrollbar { width: 6px; }
     .scroll-region::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.18); border-radius: 99px; }
 
-    /* Animação do Ferrinho SVG */
-    @keyframes mascotePulo { 0%, 100% { transform: translateY(0); } 45% { transform: translateY(-6px); } }
-    .mascote-comemorando { animation: mascotePulo 0.85s var(--ease-out-expo) infinite; }
+    /* Animação do robô do epílogo */
+    @keyframes botFloat { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+    .bot-float { animation: botFloat 2.6s ease-in-out infinite; }
 
     /* ========================================================================
        SLIDE 01 · CAPA
@@ -433,22 +425,22 @@
       display: grid; grid-template-columns: 1.12fr 0.88fr; gap: clamp(20px, 3vw, 44px);
       align-items: center; height: 100%; min-height: 0;
     }
-    .s01-copy { display: flex; flex-direction: column; gap: 15px; }
+    .s01-copy { display: flex; flex-direction: column; gap: 14px; min-width: 0; }
     .s01-kicker {
-      display: inline-flex; align-items: center; gap: 9px;
-      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.16em;
-      text-transform: uppercase; color: var(--bt-mint);
+      display: inline-flex; align-items: center; gap: 9px; flex-wrap: wrap;
+      font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.15em;
+      text-transform: uppercase; color: var(--c-mint);
     }
     .s01-title {
-      font-family: var(--font-display); font-size: clamp(40px, 5.4vw, 76px);
+      font-family: var(--font-display); font-size: clamp(38px, 5.2vw, 74px);
       line-height: 0.96; text-transform: uppercase; letter-spacing: 0.01em;
     }
     .s01-title em {
       display: block; font-family: var(--font-serif); font-style: italic; font-weight: 400;
-      text-transform: none; color: var(--bt-mint); font-size: 1.05em; margin-top: 4px;
+      text-transform: none; color: var(--c-mint); font-size: 1.05em; margin-top: 4px;
     }
     .s01-lead {
-      font-size: clamp(14px, 1.35vw, 17px); line-height: 1.55;
+      font-size: clamp(14px, 1.32vw, 17px); line-height: 1.55;
       color: var(--ink-secondary); max-width: 600px;
     }
     .s01-lead strong { color: var(--ink-primary); }
@@ -462,18 +454,18 @@
     }
     .s01-kpi strong {
       display: block; font-family: var(--font-display); font-size: 28px; line-height: 1;
-      color: var(--bt-mint); font-variant-numeric: tabular-nums;
+      color: var(--c-mint); font-variant-numeric: tabular-nums;
     }
     .s01-kpi span {
       display: block; font-family: var(--font-mono); font-size: 9.5px;
-      letter-spacing: 0.08em; text-transform: uppercase; color: var(--ink-secondary); margin-top: 4px;
+      letter-spacing: 0.07em; text-transform: uppercase; color: var(--ink-secondary); margin-top: 4px;
     }
-    .s01-actions { display: flex; align-items: center; gap: 11px; flex-wrap: wrap; margin-top: 4px; }
+    .s01-actions { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-top: 4px; }
 
     .s01-art-card {
       position: relative; border-radius: 16px; overflow: hidden;
       border: 1px solid rgba(52, 211, 153, 0.28);
-      background: #0b101b;
+      background: #0b0e16;
       box-shadow: 0 24px 70px rgba(0, 0, 0, 0.65), 0 0 42px rgba(46, 109, 239, 0.2);
       max-height: calc(100vh - 155px); aspect-ratio: 1 / 1; width: 100%; max-width: 520px;
       margin: 0 auto;
@@ -482,9 +474,9 @@
     .s01-art-caption {
       position: absolute; left: 12px; right: 12px; bottom: 12px;
       padding: 9px 12px; border-radius: 10px;
-      background: rgba(9, 13, 22, 0.86); backdrop-filter: blur(10px);
+      background: rgba(9, 13, 22, 0.88); backdrop-filter: blur(10px);
       border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
       font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-secondary);
     }
     .s01-art-caption strong { color: var(--ink-primary); }
@@ -508,32 +500,37 @@
     .mode-icon { font-family: var(--font-mono); font-weight: 700; flex-shrink: 0; }
 
     /* ========================================================================
-       SLIDE 03 · OFICINA INTERATIVA (HOTSPOTS)
+       SLIDE 03 · OFICINA INTERATIVA (HOTSPOTS + BARRA MOBILE)
        ======================================================================== */
+    .oficina-col {
+      display: flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 10px; min-height: 0; min-width: 0;
+    }
     .oficina-stage {
-      position: relative; width: 100%; max-width: 520px; aspect-ratio: 1 / 1;
-      max-height: calc(100vh - 210px); margin: 0 auto;
+      position: relative; width: 100%; max-width: 510px; aspect-ratio: 1 / 1;
+      max-height: calc(100vh - 215px); margin: 0 auto;
       border-radius: 14px; overflow: hidden;
       border: 1px solid rgba(46, 109, 239, 0.32);
-      background: #0b101b; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+      background: #0b0e16; box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
     }
     .oficina-stage img { width: 100%; height: 100%; object-fit: cover; display: block; }
     .hotspot-pin {
       position: absolute; transform: translate(-50%, -50%);
       padding: 3px 8px; border-radius: 999px; cursor: pointer;
-      border: 1.5px solid rgba(46, 109, 239, 0.85);
-      background: rgba(12, 17, 29, 0.90); color: #f2f4f8;
+      border: 1.5px solid rgba(46, 109, 239, 0.9);
+      background: rgba(11, 16, 28, 0.92); color: #f2f4f8;
       font-family: var(--font-mono); font-size: 10px; font-weight: 700;
-      letter-spacing: 0.04em; white-space: nowrap;
-      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.65);
+      letter-spacing: 0.03em; white-space: nowrap;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.72);
       transition: all 0.2s var(--ease-out-expo);
       z-index: 3;
     }
+    .hotspot-pin .pin-num { display: none; }
     .hotspot-pin:hover { transform: translate(-50%, -50%) scale(1.09); border-color: #6ee7b7; z-index: 5; }
     .hotspot-pin.active {
       background: #2e6def; border-color: #6ee7b7; color: #fff;
       transform: translate(-50%, -50%) scale(1.12);
-      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.28), 0 6px 18px rgba(0, 0, 0, 0.7);
+      box-shadow: 0 0 0 4px rgba(52, 211, 153, 0.30), 0 6px 18px rgba(0, 0, 0, 0.75);
       z-index: 6;
     }
     .hotspot-pin.is-builder { border-color: #34d399; color: #6ee7b7; }
@@ -541,13 +538,30 @@
     .hotspot-pin.is-human { border-color: #ff6b5e; color: #ff9c93; }
     .hotspot-pin.is-human.active { background: #dc2626; border-color: #ff9c93; color: #fff; }
 
+    /* Barra rápida de toque para telas menores (escondida no desktop largo) */
+    .oficina-mobile-bar {
+      display: none; width: 100%; gap: 6px; flex-wrap: nowrap;
+      overflow-x: auto; -webkit-overflow-scrolling: touch; padding: 2px 2px 6px;
+      scrollbar-width: none;
+    }
+    .oficina-mobile-bar::-webkit-scrollbar { display: none; }
+    .mob-station-btn {
+      flex: 0 0 auto; min-height: 36px; padding: 6px 11px; border-radius: 999px;
+      border: 1px solid var(--border-subtle); background: rgba(20, 26, 40, 0.9);
+      color: var(--ink-secondary); font-family: var(--font-mono); font-size: 11px; font-weight: 600;
+      cursor: pointer; transition: all 0.18s ease; white-space: nowrap;
+    }
+    .mob-station-btn.active {
+      background: var(--c-blue); border-color: var(--c-mint); color: #fff;
+    }
+
     .team-agent-row {
       padding: 8px 11px; border-radius: 8px;
       background: rgba(255, 255, 255, 0.032); border: 1px solid var(--border-subtle);
       display: flex; flex-direction: column; gap: 3px;
     }
     .team-agent-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
-    .team-agent-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #93c5fd; }
+    .team-agent-name { font-family: var(--font-mono); font-size: 12px; font-weight: 700; color: #93c5fd; word-break: break-word; }
     .team-agent-desc { font-size: 12px; line-height: 1.42; color: var(--ink-secondary); }
 
     /* ========================================================================
@@ -557,38 +571,38 @@
       display: flex; align-items: center; gap: 8px; flex-wrap: wrap; flex-shrink: 0;
     }
     .catalog-search {
-      flex: 1; min-width: 190px; height: 34px; padding: 0 12px; border-radius: 7px;
-      border: 1px solid var(--border-bright); background: rgba(10, 14, 22, 0.9);
+      flex: 1; min-width: 190px; height: 36px; padding: 0 12px; border-radius: 7px;
+      border: 1px solid var(--border-bright); background: rgba(10, 14, 22, 0.92);
       color: var(--ink-primary); font-family: var(--font-mono); font-size: 12px;
       outline: none;
     }
-    .catalog-search:focus { border-color: var(--bt-mint); }
+    .catalog-search:focus { border-color: var(--c-mint); }
     .chip-bar { display: flex; gap: 5px; flex-wrap: wrap; flex-shrink: 0; }
     .filter-chip {
-      padding: 4px 9px; border-radius: 999px; cursor: pointer;
+      padding: 5px 10px; border-radius: 999px; cursor: pointer;
       border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.035);
       color: var(--ink-secondary); font-family: var(--font-mono); font-size: 10.5px;
-      transition: all 0.16s ease;
+      transition: all 0.16s ease; white-space: nowrap;
     }
     .filter-chip:hover { border-color: var(--border-bright); color: var(--ink-primary); }
     .filter-chip.active { background: rgba(46, 109, 239, 0.25); border-color: #60a5fa; color: #fff; font-weight: 600; }
 
     .agent-grid {
-      display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+      display: grid; grid-template-columns: repeat(auto-fill, minmax(205px, 1fr));
       gap: 8px; padding-right: 4px;
     }
     .agent-card {
       text-align: left; padding: 10px 11px; border-radius: 9px; cursor: pointer;
       border: 1px solid var(--border-subtle); background: rgba(15, 20, 31, 0.78);
       color: var(--ink-primary); display: flex; flex-direction: column; gap: 5px;
-      transition: all 0.18s ease;
+      transition: all 0.18s ease; min-width: 0;
     }
     .agent-card:hover { border-color: rgba(92, 184, 255, 0.55); transform: translateY(-1px); }
     .agent-card.active {
-      border-color: var(--bt-mint); background: rgba(52, 211, 153, 0.09);
+      border-color: var(--c-mint); background: rgba(52, 211, 153, 0.09);
       box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.35);
     }
-    .agent-card-name { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #e2e8f0; }
+    .agent-card-name { font-family: var(--font-mono); font-size: 11.5px; font-weight: 700; color: #e2e8f0; word-break: break-word; }
     .agent-card-meta { display: flex; gap: 5px; flex-wrap: wrap; }
     .agent-card-snippet {
       font-size: 11.2px; line-height: 1.38; color: var(--ink-secondary);
@@ -603,7 +617,7 @@
       border-left: 2px solid transparent; transition: all 0.2s ease;
     }
     .md-line.hl {
-      background: rgba(134, 84, 242, 0.22); border-left-color: #c4a3ff; color: #fff;
+      background: rgba(134, 84, 242, 0.24); border-left-color: #c4a3ff; color: #fff;
     }
     .pattern-btn {
       text-align: left; width: 100%; padding: 9px 12px; border-radius: 8px; cursor: pointer;
@@ -616,7 +630,7 @@
     .pattern-btn span { display: block; font-size: 11.8px; color: var(--ink-secondary); margin-top: 2px; line-height: 1.38; }
 
     .model-bar-wrap { display: flex; flex-direction: column; gap: 6px; margin-top: auto; padding-top: 10px; border-top: 1px solid var(--border-subtle); }
-    .model-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 2px; }
+    .model-bar { display: flex; height: 12px; border-radius: 99px; overflow: hidden; gap: 2px; background: rgba(255,255,255,0.06); }
     .model-legend { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; font-family: var(--font-mono); font-size: 10.5px; color: var(--ink-secondary); }
 
     /* ========================================================================
@@ -636,7 +650,7 @@
     }
 
     /* ========================================================================
-       SLIDE 07 · CASO REAL DE SEGURANÇA
+       SLIDE 07 · CASO REAL DE SEGURANÇA (GENÉRICO)
        ======================================================================== */
     .sec-screen-box {
       border-radius: 11px; padding: 14px;
@@ -645,7 +659,7 @@
     }
     .sec-ui-row {
       padding: 10px 12px; border-radius: 8px; background: #fff;
-      border: 1px solid #d4d4d8; display: flex; justify-content: space-between; align-items: center;
+      border: 1px solid #d4d4d8; display: flex; justify-content: space-between; align-items: center; gap: 8px;
       font-size: 13px;
     }
     .sec-db-box {
@@ -655,8 +669,9 @@
       display: flex; flex-direction: column; gap: 8px;
     }
     .sec-db-row {
-      display: grid; grid-template-columns: 1.1fr 1fr; padding: 7px 10px; border-radius: 6px;
-      background: rgba(255, 255, 255, 0.03);
+      display: grid; grid-template-columns: 1fr 1.15fr; gap: 8px;
+      padding: 7px 10px; border-radius: 6px;
+      background: rgba(255, 255, 255, 0.03); word-break: break-word;
     }
     .sec-db-row.leak {
       background: rgba(255, 107, 94, 0.18); border: 1px solid rgba(255, 107, 94, 0.55);
@@ -664,16 +679,16 @@
     }
     .sec-db-row.blocked {
       background: rgba(52, 211, 153, 0.10); border: 1px dashed rgba(52, 211, 153, 0.45);
-      color: #6ee7b7; text-decoration: line-through; opacity: 0.72;
+      color: #6ee7b7; text-decoration: line-through; opacity: 0.78;
     }
 
     /* ========================================================================
        SLIDE 08 · REVISÃO CRUZADA (DADOS / CONTEÚDO / PRODUTO)
        ======================================================================== */
     .mock-feature {
-      border-radius: 11px; padding: 15px; background: #0f1523;
+      border-radius: 11px; padding: 14px; background: #0f1523;
       border: 1px solid rgba(255, 255, 255, 0.12);
-      display: flex; flex-direction: column; gap: 11px;
+      display: flex; flex-direction: column; gap: 10px;
     }
     .mock-zone {
       padding: 11px 13px; border-radius: 9px;
@@ -681,11 +696,11 @@
       transition: all 0.25s ease;
     }
     .mock-zone.flagged {
-      border-color: var(--bt-coral); background: rgba(255, 107, 94, 0.11);
+      border-color: var(--c-coral); background: rgba(255, 107, 94, 0.11);
       box-shadow: 0 0 0 3px rgba(255, 107, 94, 0.14);
     }
     .mock-zone.fixed {
-      border-color: var(--bt-mint); background: rgba(52, 211, 153, 0.10);
+      border-color: var(--c-mint); background: rgba(52, 211, 153, 0.10);
     }
 
     /* ========================================================================
@@ -705,35 +720,36 @@
       padding: 16px; border-radius: 12px;
       background: #0a0f1a; border: 1px solid var(--border-subtle);
       display: flex; flex-direction: column; gap: 14px; justify-content: space-between;
-      flex: 1;
+      flex: 1; min-width: 0;
     }
     .barrier-visual {
-      position: relative; height: 96px; border-radius: 10px;
+      position: relative; height: 102px; border-radius: 10px;
       background: linear-gradient(180deg, #101726 0%, #0a0f18 100%);
       border: 1px solid rgba(255, 255, 255, 0.08);
-      display: flex; align-items: center; justify-content: center; overflow: hidden;
+      display: flex; align-items: center; justify-content: flex-start; padding-left: 16px; overflow: hidden;
     }
     .barrier-arm {
-      width: 68%; height: 14px; border-radius: 99px;
+      width: 62%; height: 14px; border-radius: 99px;
       background: repeating-linear-gradient(-45deg, #ff6b5e, #ff6b5e 14px, #f8fafc 14px, #f8fafc 28px);
-      transform-origin: 8% 50%; transform: rotate(0deg);
+      transform-origin: 6% 50%; transform: rotate(0deg);
       transition: transform 0.6s var(--ease-out-expo);
       box-shadow: 0 4px 16px rgba(0, 0, 0, 0.55);
     }
-    .barrier-visual.open .barrier-arm { transform: rotate(-48deg); }
+    .barrier-visual.open .barrier-arm { transform: rotate(-46deg); }
     .gate-stamp {
-      position: absolute; right: 16px; bottom: 12px;
-      padding: 5px 12px; border-radius: 6px; font-family: var(--font-display);
-      font-size: 16px; letter-spacing: 0.12em; text-transform: uppercase;
+      position: absolute; right: 14px; bottom: 12px;
+      padding: 4px 11px; border-radius: 6px; font-family: var(--font-display);
+      font-size: 15px; letter-spacing: 0.1em; text-transform: uppercase;
       border: 2px solid var(--ink-muted); color: var(--ink-muted);
-      transform: rotate(-6deg); transition: all 0.35s var(--ease-out-expo);
+      background: rgba(10, 15, 24, 0.92);
+      transform: rotate(-5deg); transition: all 0.35s var(--ease-out-expo);
     }
-    .gate-stamp.approved { border-color: #34d399; color: #34d399; background: rgba(52, 211, 153, 0.12); box-shadow: 0 0 22px rgba(52, 211, 153, 0.25); }
-    .gate-stamp.blocked { border-color: #ff6b5e; color: #ff6b5e; background: rgba(255, 107, 94, 0.14); box-shadow: 0 0 22px rgba(255, 107, 94, 0.25); }
+    .gate-stamp.approved { border-color: #34d399; color: #34d399; background: rgba(10, 28, 24, 0.95); box-shadow: 0 0 22px rgba(52, 211, 153, 0.25); }
+    .gate-stamp.blocked { border-color: #ff6b5e; color: #ff6b5e; background: rgba(34, 14, 18, 0.95); box-shadow: 0 0 22px rgba(255, 107, 94, 0.25); }
 
     .decision-btn-demo {
       width: 100%; padding: 13px 16px; border-radius: 10px; border: 0;
-      font-family: var(--font-display); font-size: 16px; letter-spacing: 0.1em; text-transform: uppercase;
+      font-family: var(--font-display); font-size: 16px; letter-spacing: 0.08em; text-transform: uppercase;
       transition: all 0.28s ease;
     }
     .decision-btn-demo.locked {
@@ -751,7 +767,7 @@
     .pipe-col {
       padding: 14px; border-radius: 11px;
       background: rgba(15, 20, 32, 0.84); border: 1px solid var(--border-subtle);
-      display: flex; flex-direction: column; gap: 9px;
+      display: flex; flex-direction: column; gap: 9px; min-width: 0;
     }
     .pipe-col.builder { border-color: rgba(52, 211, 153, 0.45); background: rgba(52, 211, 153, 0.06); }
     .pipe-col.human { border-color: rgba(255, 107, 94, 0.48); background: rgba(255, 107, 94, 0.07); }
@@ -760,7 +776,7 @@
     .pipe-pill {
       padding: 7px 9px; border-radius: 7px;
       background: rgba(46, 109, 239, 0.14); border: 1px solid rgba(46, 109, 239, 0.38);
-      font-family: var(--font-mono); font-size: 11.5px; color: #bfdbfe;
+      font-family: var(--font-mono); font-size: 11.5px; color: #bfdbfe; word-break: break-word;
     }
     .pipe-pill small { display: block; color: var(--ink-secondary); font-family: var(--font-body); font-size: 11.5px; margin-top: 2px; }
 
@@ -771,11 +787,11 @@
     .pkg-toggle {
       text-align: left; padding: 10px 11px; border-radius: 9px; cursor: pointer;
       border: 1px solid var(--border-subtle); background: rgba(255, 255, 255, 0.03);
-      color: var(--ink-primary); transition: all 0.18s ease;
+      color: var(--ink-primary); transition: all 0.18s ease; min-width: 0;
     }
     .pkg-toggle:hover { border-color: var(--border-bright); }
     .pkg-toggle.selected {
-      border-color: var(--bt-mint); background: rgba(52, 211, 153, 0.12);
+      border-color: var(--c-mint); background: rgba(52, 211, 153, 0.12);
       box-shadow: 0 0 0 1px rgba(52, 211, 153, 0.3);
     }
     .pkg-toggle strong { display: block; font-family: var(--font-mono); font-size: 12px; color: #f2f4f8; }
@@ -785,7 +801,7 @@
        SLIDE 13 · EPÍLOGO
        ======================================================================== */
     .epilogue-center {
-      align-items: center; justify-content: center; text-align: center; gap: 16px;
+      align-items: center; justify-content: center; text-align: center; gap: 15px;
     }
 
     /* ========================================================================
@@ -793,14 +809,15 @@
        ======================================================================== */
     .overview-modal {
       position: fixed; inset: 0; z-index: 800;
-      background: rgba(7, 8, 11, 0.95); backdrop-filter: blur(14px);
-      padding: 34px var(--pad-x); display: flex; flex-direction: column; gap: 18px;
+      background: rgba(7, 8, 11, 0.96); backdrop-filter: blur(14px);
+      padding: calc(28px + env(safe-area-inset-top, 0px)) var(--pad-x) calc(32px + env(safe-area-inset-bottom, 0px));
+      display: flex; flex-direction: column; gap: 18px;
       opacity: 0; pointer-events: none; transition: opacity 0.28s ease;
-      overflow-y: auto;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .overview-modal.open { opacity: 1; pointer-events: auto; }
-    .overview-head { display: flex; align-items: center; justify-content: space-between; }
-    .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 11px; }
+    .overview-head { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .overview-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 11px; }
     .overview-card {
       text-align: left; padding: 14px; border-radius: 10px; cursor: pointer;
       border: 1px solid var(--border-subtle); background: rgba(20, 24, 35, 0.88);
@@ -812,13 +829,14 @@
     .ov-act { font-family: var(--font-mono); font-size: 10px; color: var(--ink-muted); }
 
     .notes-drawer {
-      position: fixed; top: 56px; right: 16px; bottom: 56px; width: min(370px, calc(100vw - 32px));
+      position: fixed; top: calc(56px + env(safe-area-inset-top, 0px)); right: 16px;
+      bottom: calc(56px + env(safe-area-inset-bottom, 0px)); width: min(370px, calc(100vw - 32px));
       z-index: 750; border-radius: 12px; padding: 18px;
       background: rgba(14, 17, 26, 0.97); border: 1px solid var(--border-bright);
       backdrop-filter: blur(14px); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.65);
       display: flex; flex-direction: column; gap: 12px;
       transform: translateX(115%); transition: transform 0.35s var(--ease-out-expo);
-      overflow-y: auto;
+      overflow-y: auto; -webkit-overflow-scrolling: touch;
     }
     .notes-drawer.open { transform: translateX(0); }
     .notes-body { font-size: 13.5px; line-height: 1.6; color: #d6dae6; }
@@ -829,60 +847,112 @@
     }
 
     /* ========================================================================
-       RESPONSIVIDADE (TABLET & CELULAR)
+       RESPONSIVIDADE (NOTEBOOKS BAIXOS, TABLETS & CELULARES 360px+)
        ======================================================================== */
     @media (hover: none), (pointer: coarse) {
       .cursor-aura { display: none; }
     }
     .hint-mobile { display: none; }
 
+    /* Garante rolagem segura em notebooks com pouca altura de janela */
+    @media (max-height: 700px) and (min-width: 981px) {
+      .slide { overflow-y: auto; }
+      .slide-inner { height: auto; min-height: 100%; padding-bottom: 16px; }
+      .s01-art-card, .oficina-stage { max-height: 460px; }
+    }
+
     @media (max-width: 980px) {
       :root {
         --pad-x: 16px;
         --pad-top: calc(58px + env(safe-area-inset-top, 0px));
-        --pad-bottom: calc(66px + env(safe-area-inset-bottom, 0px));
+        --pad-bottom: calc(68px + env(safe-area-inset-bottom, 0px));
       }
       .hud-top {
-        height: calc(50px + env(safe-area-inset-top, 0px));
-        background: rgba(7, 8, 11, 0.94); backdrop-filter: blur(12px);
+        height: calc(52px + env(safe-area-inset-top, 0px));
+        padding-top: env(safe-area-inset-top, 0px);
+        background: rgba(7, 8, 11, 0.95); backdrop-filter: blur(12px);
         border-bottom: 1px solid var(--border-subtle);
       }
       .hud-bottom {
-        height: calc(54px + env(safe-area-inset-bottom, 0px));
-        background: rgba(7, 8, 11, 0.95); backdrop-filter: blur(12px);
+        height: calc(56px + env(safe-area-inset-bottom, 0px));
+        padding-bottom: env(safe-area-inset-bottom, 0px);
+        background: rgba(7, 8, 11, 0.96); backdrop-filter: blur(12px);
         border-top: 1px solid var(--border-subtle);
       }
       .hud-act-pill, .hud-dots, .header-kpi { display: none; }
       .hud-btn kbd { display: none; }
-      #hudSlideTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 44vw; }
-      .nav-btn { width: 42px; height: 36px; font-size: 16px; }
+      .hud-btn { height: 34px; padding: 0 10px; }
+      #hudSlideTitle { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 48vw; }
+      .nav-btn { width: 44px; height: 38px; font-size: 17px; }
 
-      .slide { overflow-y: auto; overflow-x: hidden; -webkit-overflow-scrolling: touch; touch-action: pan-y; }
-      .slide-inner { height: auto; min-height: 100%; gap: 13px; padding-bottom: 18px; }
-      .s01-grid, .grid-2, .grid-3, .split-60-40, .split-40-60, .split-48-52, .pipeline-4, .concept-grid {
+      .slide {
+        overflow-y: auto; overflow-x: hidden;
+        -webkit-overflow-scrolling: touch; touch-action: pan-y;
+      }
+      .slide-inner { height: auto; min-height: 100%; gap: 13px; padding-bottom: 22px; }
+      .s01-grid, .grid-2, .grid-3, .split-60-40, .split-48-52, .pipeline-4, .concept-grid {
         grid-template-columns: 1fr; flex: none; min-height: auto; gap: 12px;
       }
-      .s01-art-card, .oficina-stage { max-height: none; max-width: 460px; }
+      .s01-grid { height: auto; }
+      .s01-art-card, .oficina-stage { max-height: none; max-width: 440px; }
+      .oficina-mobile-bar { display: flex; }
+
       .grid-4, .s01-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .homolog-grid { grid-template-columns: 1fr; }
       .pkg-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
       .panel { min-height: auto; padding: 14px; }
-      .scroll-region { max-height: 360px; }
+      .scroll-region { max-height: 310px; flex: none; }
+      .toggle-btn { min-height: 36px; padding: 7px 11px; }
+      .btn-copy { min-height: 34px; padding: 6px 12px; }
+      .catalog-search { font-size: 16px; height: 40px; } /* Evita zoom automático no iOS */
+      .chip-bar {
+        flex-wrap: nowrap; overflow-x: auto; -webkit-overflow-scrolling: touch;
+        padding-bottom: 4px; scrollbar-width: none;
+      }
+      .chip-bar::-webkit-scrollbar { display: none; }
+      .filter-chip { min-height: 34px; display: inline-flex; align-items: center; }
+
       .notes-drawer { left: 12px; right: 12px; width: auto; }
-      .overview-grid { grid-template-columns: repeat(auto-fill, minmax(155px, 1fr)); }
+      .overview-grid { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+      .epilogue-center { justify-content: flex-start; padding-top: 10px; }
+    }
+
+    @media (max-width: 680px) {
+      /* Em celulares, os pinos sobre a imagem viram bolinhas numeradas limpas (zero sobreposição) + barra de toque embaixo */
+      .hotspot-pin {
+        width: 24px; height: 24px; padding: 0;
+        display: grid; place-items: center; font-size: 10px;
+      }
+      .hotspot-pin .pin-label { display: none; }
+      .hotspot-pin .pin-num { display: inline; }
     }
 
     @media (max-width: 600px) {
       .hud-brand { font-size: 10px; letter-spacing: 0.08em; gap: 7px; }
+      .hud-controls { gap: 5px; }
       .hud-btn { padding: 0 8px; font-size: 10px; }
       #btnFullscreen { display: none; }
-      .s01-title { font-size: clamp(34px, 10vw, 48px); }
+      .s01-title { font-size: clamp(32px, 9.6vw, 46px); }
+      .s01-lead { font-size: 14px; }
       .s01-actions { flex-direction: column; align-items: stretch; }
-      .s01-actions .cta-ignite, .s01-actions .btn-ghost { justify-content: center; width: 100%; }
-      .slide-title { font-size: clamp(21px, 6.5vw, 28px); }
-      .hotspot-pin { font-size: 8.5px; padding: 2px 6px; }
+      .s01-actions .cta-ignite, .s01-actions .btn-ghost { justify-content: center; width: 100%; min-height: 44px; }
+      .slide-title { font-size: clamp(21px, 6.2vw, 28px); line-height: 1.1; }
+      .slide-subtitle { font-size: 13px; }
+      .eyebrow { font-size: 10px; letter-spacing: 0.11em; }
+      .code-box { font-size: 11px; padding: 10px 12px; }
+      .sec-ui-row { flex-direction: column; align-items: flex-start; gap: 3px; }
+      .sec-db-row { font-size: 11px; }
+      .barrier-visual { height: 92px; }
+      .barrier-arm { width: 54%; }
+      .gate-stamp { font-size: 13px; right: 10px; }
       .hint-desktop { display: none; }
       .hint-mobile { display: inline; }
+    }
+
+    @media (max-width: 390px) {
+      .hud-brand-name { max-width: 115px; }
+      .hud-btn { padding: 0 7px; font-size: 9.5px; }
+      .pkg-grid { grid-template-columns: 1fr; }
     }
   </style>
 </head>
@@ -897,7 +967,7 @@
   <header class="hud-top">
     <div class="hud-brand">
       <span class="hud-pulse"></span>
-      <span>AGENTES CLAUDE KIT</span>
+      <span class="hud-brand-name">AGENTES CLAUDE KIT</span>
       <span class="hud-act-pill">
         <span class="act-code" id="hudActCode">ATO I</span>
         <span id="hudActName">A IDEIA CENTRAL</span>
@@ -942,13 +1012,13 @@
               <em>Um só implementa.</em>
             </h1>
             <p class="s01-lead" data-stagger="2">
-              Construí <strong>9 times de agentes</strong> no dia a dia de um app real e abri a versão genérica para qualquer pessoa instalar e adaptar no <strong>Claude Code</strong>. Quase todos só leem e opinam. Quem executa é o Claude principal — e o <strong>botão final é seu</strong>.
+              Construí <strong>9 times de agentes</strong> no dia a dia de um projeto real (8 universais + 1 exemplo de domínio) e abri a versão genérica para qualquer pessoa instalar e adaptar no <strong>Claude Code</strong>. Quase todos só leem e opinam. Quem executa é o Claude principal — e o <strong>botão final é seu</strong>.
             </p>
             <div class="s01-kpis" data-stagger="3">
               <div class="s01-kpi"><strong data-count-to="35">35</strong><span>Especialistas</span></div>
               <div class="s01-kpi"><strong data-count-to="9">9</strong><span>Times / Plugins</span></div>
               <div class="s01-kpi"><strong data-count-to="28">28</strong><span>Só leitura</span></div>
-              <div class="s01-kpi"><strong style="color:var(--bt-coral);" data-count-to="1">1</strong><span>Decisor humano</span></div>
+              <div class="s01-kpi"><strong style="color:var(--c-coral);" data-count-to="1">1</strong><span>Decisor humano</span></div>
             </div>
             <div class="s01-actions" data-stagger="4">
               <button class="cta-ignite" id="btnStart">Explorar a Oficina →</button>
@@ -957,14 +1027,14 @@
             </div>
             <div style="font-family:var(--font-mono);font-size:10.5px;color:var(--ink-muted);" data-stagger="4">
               <span class="hint-desktop">Use ← → ou Espaço para navegar · G mapa geral · N notas · M som</span>
-              <span class="hint-mobile">Deslize para o lado ou use as setas abaixo · Toque nos simuladores</span>
+              <span class="hint-mobile">Deslize para o lado ou use ← → abaixo · Toque nos simuladores</span>
             </div>
           </div>
 
           <div class="s01-art-card" data-stagger="2">
             <picture>
               <source srcset="assets/oficina-mapa.webp" type="image/webp" />
-              <img src="assets/oficina-mapa.jpg" alt="Oficina isométrica com os 9 times de agentes ao redor do celular gigante, o construtor no centro e a pessoa no botão final" />
+              <img src="assets/oficina-mapa.jpg" alt="Oficina isométrica com robôs especialistas em 9 ilhas flutuantes, um construtor central no celular, cancela de homologação e pessoa com a mão no botão final" />
             </picture>
             <div class="s01-art-caption">
               <span><strong>Oficina dos Agentes</strong> · 9 times + cancela</span>
@@ -1038,7 +1108,7 @@
         <div class="slide-header" data-stagger="1">
           <div class="slide-header-copy">
             <div class="eyebrow">ATO II · ARQUITETURA DA OFICINA</div>
-            <h2 class="slide-title">Clique em qualquer bancada para <em>inspecionar o time</em></h2>
+            <h2 class="slide-title">Toque em qualquer bancada para <em>inspecionar o time</em></h2>
             <p class="slide-subtitle">Cada ilha tem um papel fechado, entrega bilhetes ao construtor central sem tocar no código e pode ser instalada de forma independente como plugin no Claude Code.</p>
           </div>
           <div class="header-kpi">
@@ -1048,19 +1118,18 @@
         </div>
 
         <div class="split-48-52" data-stagger="2" style="align-items:stretch;">
-          <div style="display:flex;align-items:center;justify-content:center;min-height:0;">
+          <div class="oficina-col">
             <div class="oficina-stage" id="oficinaStage">
               <picture>
                 <source srcset="assets/oficina-mapa.webp" type="image/webp" />
-                <img src="assets/oficina-mapa.jpg" alt="Mapa clicável dos 9 times de agentes" />
+                <img src="assets/oficina-mapa.jpg" alt="Mapa clicável dos 9 times de agentes ao redor do construtor central" />
               </picture>
               <!-- Hotspots injetados via JS -->
             </div>
+            <div class="oficina-mobile-bar" id="oficinaMobileBar" aria-label="Selecionar estação da oficina"></div>
           </div>
 
-          <div class="panel" id="oficinaInspector" style="gap:11px;">
-            <!-- Preenchido via JS -->
-          </div>
+          <div class="panel" id="oficinaInspector" style="gap:11px;"></div>
         </div>
       </div>
     </section>
@@ -1127,7 +1196,7 @@
           </div>
           <div class="header-kpi">
             <div class="header-kpi-val">6 REGRAS</div>
-            <div class="header-kpi-lbl">Padrão testado em produção</div>
+            <div class="header-kpi-lbl">Padrão usado no dia a dia</div>
           </div>
         </div>
 
@@ -1146,15 +1215,15 @@
 
           <div class="panel" style="gap:8px;">
             <div class="panel-header" style="margin-bottom:2px;">
-              <span class="panel-title">Clique na regra para destacar no arquivo</span>
+              <span class="panel-title">Toque na regra para destacar no arquivo</span>
             </div>
             <div style="display:flex;flex-direction:column;gap:6px;" id="xrayPatterns"></div>
             <div class="model-bar-wrap">
               <div class="panel-title">Distribuição de modelos nos 35 agentes</div>
-              <div class="model-bar" aria-label="4 Opus, 28 Sonnet, 3 Haiku">
-                <div style="width:11.4%;background:#c4a3ff;" title="Opus: 4 agentes (11%)"></div>
+              <div class="model-bar" aria-label="4 Opus (11,4%), 28 Sonnet (80%), 3 Haiku (8,6%)">
+                <div style="width:11.4%;background:#c4a3ff;" title="Opus: 4 agentes (11,4%)"></div>
                 <div style="width:80%;background:#2e6def;" title="Sonnet: 28 agentes (80%)"></div>
-                <div style="width:8.6%;background:#34d399;" title="Haiku: 3 agentes (9%)"></div>
+                <div style="width:8.6%;background:#34d399;" title="Haiku: 3 agentes (8,6%)"></div>
               </div>
               <div class="model-legend">
                 <span><strong style="color:#c4a3ff;">4 Opus</strong> · raciocínio denso</span>
@@ -1203,7 +1272,7 @@
     </section>
 
     <!-- ====================================================================
-         SLIDE 07 · SEGURANÇA — CASO REAL ILUSTRATIVO
+         SLIDE 07 · SEGURANÇA — CASO REAL, EXEMPLO FICTÍCIO
          ==================================================================== -->
     <section class="slide slide-grid-bg" data-slide="7" data-act="ATO III" data-act-name="OS TIMES EM AÇÃO"
              data-accent="#ff6b5e" data-accent2="#fbbf24" data-glow="rgba(255,107,94,0.24)"
@@ -1211,13 +1280,13 @@
       <div class="slide-inner">
         <div class="slide-header" data-stagger="1">
           <div class="slide-header-copy">
-            <div class="eyebrow">ATO III · SEGURANÇA (4 AGENTES) · CASO REAL ILUSTRATIVO</div>
+            <div class="eyebrow">ATO III · SEGURANÇA (4 AGENTES) · CASO REAL, EXEMPLO FICTÍCIO</div>
             <h2 class="slide-title">A tela escondia. <em>O banco, não.</em></h2>
-            <p class="slide-subtitle">Na conferência antes de publicar, a lista na interface parecia filtrada — mas o agente de segurança olhou a política do banco e provou que o filtro existia só no front-end. Exemplo ilustrativo com dados fictícios.</p>
+            <p class="slide-subtitle">Na conferência antes de publicar, a lista na interface parecia filtrada — mas o agente de segurança olhou a política do banco e apontou que o filtro existia só no front-end. Exemplo ilustrativo com dados fictícios.</p>
           </div>
           <div class="header-kpi">
-            <div class="header-kpi-val" style="color:var(--bt-coral);">CRÍTICA</div>
-            <div class="header-kpi-lbl">Confiança: Confirmada</div>
+            <div class="header-kpi-val" style="color:var(--c-coral);">ACHADO</div>
+            <div class="header-kpi-lbl">Antes de publicar</div>
           </div>
         </div>
 
@@ -1233,27 +1302,27 @@
             </div>
 
             <div id="secUiBlock" class="sec-screen-box">
-              <div style="display:flex;justify-content:space-between;align-items:center;">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
                 <strong style="font-size:14px;">O que o profissional via na tela</strong>
                 <span style="font-family:var(--font-mono);font-size:10px;background:#dcfce7;color:#166534;padding:2px 7px;border-radius:4px;font-weight:700;">PARECE OK</span>
               </div>
-              <div class="sec-ui-row"><strong>Treino A/B</strong><span style="color:#64748b;font-size:12px;">montado por você</span></div>
-              <div class="sec-ui-row"><strong>Treino inicial</strong><span style="color:#64748b;font-size:12px;">montado pelo aluno</span></div>
+              <div class="sec-ui-row"><strong>Plano A/B</strong><span style="color:#64748b;font-size:12px;">criado por você</span></div>
+              <div class="sec-ui-row"><strong>Plano inicial</strong><span style="color:#64748b;font-size:12px;">criado pelo cliente</span></div>
             </div>
 
             <div id="secDbBlock" class="sec-db-box" style="flex:1;">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
-                <span style="color:#7dd3fc;">select titulo, autor from fichas;</span>
+                <span style="color:#7dd3fc;">select titulo, autor from registros;</span>
                 <span class="badge coral" id="secDbBadge">1 LINHA VAZADA</span>
               </div>
               <div class="sec-db-row" style="color:#64748b;font-size:11px;background:transparent;padding:2px 10px;">
                 <span>titulo</span><span>autor</span>
               </div>
-              <div class="sec-db-row"><span>Treino A/B</span><span>você</span></div>
-              <div class="sec-db-row"><span>Treino inicial</span><span>aluno</span></div>
-              <div class="sec-db-row leak" id="secLeakRow"><span>Força 3x</span><span>outro profissional ⚠</span></div>
+              <div class="sec-db-row"><span>Plano A/B</span><span>você</span></div>
+              <div class="sec-db-row"><span>Plano inicial</span><span>cliente</span></div>
+              <div class="sec-db-row leak" id="secLeakRow"><span>Plano extra</span><span>outro profissional ⚠</span></div>
               <div id="secSqlFixNote" style="font-size:11px;color:#94a3b8;margin-top:auto;">
-                Motivo: política RLS conferia vínculo com o aluno, sem checar se o autor era o próprio profissional ou o aluno.
+                Motivo: política RLS conferia vínculo com o cliente, sem checar se o autor era o próprio profissional ou o cliente.
               </div>
             </div>
           </div>
@@ -1262,18 +1331,18 @@
             <div>
               <div class="panel-header">
                 <span class="panel-title">Parecer do time de Segurança</span>
-                <span class="badge purple">database-security · opus</span>
+                <span class="badge purple">homolog-seguranca · sonnet</span>
               </div>
               <div style="display:flex;flex-direction:column;gap:9px;">
                 <div class="insight-card coral">
-                  <div class="insight-stat">Achado · Severidade Crítica · Confirmada</div>
+                  <div class="insight-stat">Achado na conferência antes de publicar</div>
                   <div class="insight-title">Esconder na tela não é controle de acesso</div>
-                  <div class="insight-text">Qualquer chamada direta à API devolvia registros de outro profissional vinculado ao mesmo aluno. O filtro estava apenas no JS do front-end.</div>
+                  <div class="insight-text">Qualquer chamada direta à API devolvia registros de outro profissional vinculado ao mesmo cliente. O filtro estava apenas no JS do front-end.</div>
                 </div>
                 <div class="insight-card">
-                  <div class="insight-stat">Handoff → Claude Principal + security-testing</div>
+                  <div class="insight-stat">Handoff → database-security + Claude Principal + security-testing</div>
                   <div class="insight-title">1. Corrigir política RLS · 2. Escrever teste negativo</div>
-                  <div class="insight-text">O agente de banco não altera a migration: ele aponta <code>arquivo:linha</code> e o risco. O Claude principal corrige o SQL, o <code>security-testing</code> propõe o teste negativo de regressão e só então a homologação libera.</div>
+                  <div class="insight-text">Os agentes de segurança não alteram a migration: apontam <code>arquivo:linha</code> e o risco. O Claude principal corrige o SQL, o <code>security-testing</code> propõe o teste negativo de regressão e só então a homologação libera.</div>
                 </div>
               </div>
             </div>
@@ -1319,7 +1388,7 @@
             </div>
             <div class="mock-feature" style="flex:1;justify-content:space-between;">
               <div class="mock-zone" id="zoneDados">
-                <div style="font-family:var(--font-mono);font-size:10px;color:#94a3b8;margin-bottom:4px;">PAINEL DE USO · 3 USUÁRIOS NA TURMA</div>
+                <div style="font-family:var(--font-mono);font-size:10px;color:#94a3b8;margin-bottom:4px;">PAINEL DE USO · 3 USUÁRIOS NO GRUPO</div>
                 <div style="font-family:var(--font-display);font-size:30px;color:#6ee7b7;line-height:1;" id="mockMetricVal">92% ativos</div>
                 <div style="font-size:12px;color:var(--ink-secondary);margin-top:4px;" id="mockMetricSub">Comparado à semana passada (sem fuso nem janela definidos)</div>
               </div>
@@ -1359,9 +1428,9 @@
       <div class="slide-inner">
         <div class="slide-header" data-stagger="1">
           <div class="slide-header-copy">
-            <div class="eyebrow">ATO III · ENGENHARIA (4) + DOMÍNIO ESPECÍFICO (6)</div>
+            <div class="eyebrow">ATO III · ENGENHARIA (4) + TIMES DE DOMÍNIO (6 OPCIONAIS)</div>
             <h2 class="slide-title">Base técnica sólida + <em>especialistas do seu negócio</em></h2>
-            <p class="slide-subtitle">Qualquer software precisa de build, testes, operação e controle de custo de IA. E o pacote <code>treino</code> mostra como modelar um time inteiro para as regras do seu próprio domínio.</p>
+            <p class="slide-subtitle">Os 8 times universais servem para qualquer software. O 9º pacote do repositório (<code>treino</code>) entra como exemplo opcional de como criar 6 especialistas verticais — replicável para finanças, educação ou saúde.</p>
           </div>
           <div class="header-kpi">
             <div class="header-kpi-val">4 + 6</div>
@@ -1401,11 +1470,11 @@
 
           <div class="panel" style="gap:10px;">
             <div class="panel-header" style="margin-bottom:2px;">
-              <span class="panel-title">Modelo de Time de Domínio · Ex.: Treino (6)</span>
+              <span class="panel-title">Modelo de Time Vertical (6 papéis)</span>
               <div class="toggle-group" id="domainAdapterGroup">
-                <button class="toggle-btn active" data-dom="treino">🏋️ Treino (no kit)</button>
-                <button class="toggle-btn" data-dom="fin">💳 Finanças</button>
+                <button class="toggle-btn active" data-dom="fin">💳 Finanças</button>
                 <button class="toggle-btn" data-dom="edu">🎓 Educação</button>
+                <button class="toggle-btn" data-dom="treino">📚 Exercício (no kit)</button>
               </div>
             </div>
             <div id="domainStage" style="display:flex;flex-direction:column;gap:8px;flex:1;justify-content:space-between;"></div>
@@ -1450,7 +1519,7 @@
           </div>
 
           <div class="gate-stage">
-            <div style="display:flex;justify-content:space-between;align-items:center;">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;">
               <span class="panel-title">Portão de Publicação</span>
               <span class="badge slate" id="gateStateBadge">AGUARDANDO RODADA</span>
             </div>
@@ -1460,10 +1529,8 @@
               <div class="gate-stamp" id="gateStamp">PENDENTE</div>
             </div>
 
-            <div class="code-box" id="gateLogBox" style="font-size:11.2px;min-height:94px;">
-$ git diff --stat main...HEAD
-Clique em "Rodar Homologação" para simular os 6 portões locais antes do botão final.
-            </div>
+            <div class="code-box" id="gateLogBox" style="font-size:11.2px;min-height:94px;">$ git diff --stat main...HEAD
+Toque em "Rodar Homologação" para simular os 6 portões locais antes do botão final.</div>
 
             <div>
               <button class="decision-btn-demo locked" id="btnHumanPublish" disabled>🔒 Botão Humano: Publicar bloqueado</button>
@@ -1532,14 +1599,14 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
               <span class="panel-title">1. Marque os pacotes desejados</span>
               <div class="toggle-group" id="kitPresetGroup">
                 <button class="toggle-btn active" data-kpreset="starter">Inicial (3)</button>
-                <button class="toggle-btn" data-kpreset="web">App Completo (7)</button>
+                <button class="toggle-btn" data-kpreset="universal">Universais (8)</button>
                 <button class="toggle-btn" data-kpreset="all">Todos (9)</button>
               </div>
             </div>
             <div class="pkg-grid" id="pkgBuilderGrid" style="flex:1;align-content:start;"></div>
             <div class="insight-card mint" style="padding:10px 12px;">
               <div class="insight-stat">Dica do README</div>
-              <div class="insight-text">Comece com <strong>ux + design</strong>. Se o projeto tem login e banco de dados, some <strong>seguranca</strong> logo no primeiro dia.</div>
+              <div class="insight-text">Comece com <strong>ux + design</strong>. Se o projeto tem login e banco de dados, some <strong>seguranca</strong> logo no primeiro dia. O pacote <strong>treino</strong> é opcional (exemplo de domínio).</div>
             </div>
           </div>
 
@@ -1557,10 +1624,10 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
                 <span class="panel-title">Passo 2 · Prompt para o Claude adaptar ao seu repo</span>
                 <button class="btn-copy" id="btnCopyAdapt">Copiar prompt</button>
               </div>
-              <div class="code-box" id="adaptPromptBox" style="font-size:11px;line-height:1.5;max-height:126px;overflow-y:auto;">Em .claude/agents/ há agentes com marcadores entre colchetes. Investigue meu projeto (código, banco, cores, fontes, telas, testes) e substitua cada marcador por informação real, citando os arquivos. O que não achar, me pergunte em vez de inventar. Tire as partes que não se aplicam (mascote, temas, app Android etc.). Depois crie docs/identidade-visual.md com o que a marca é hoje e aponte os agentes de design para ele.</div>
+              <div class="code-box" id="adaptPromptBox" style="font-size:11px;line-height:1.5;max-height:126px;overflow-y:auto;">Em .claude/agents/ há agentes com marcadores entre colchetes. Investigue meu projeto (código, banco, cores, fontes, telas, testes) e substitua cada marcador por informação real, citando os arquivos. O que não achar, me pergunte em vez de inventar. Tire as partes que não se aplicam (temas, app Android etc.). Depois crie docs/identidade-visual.md com o que a marca é hoje e aponte os agentes de design para ele.</div>
             </div>
 
-            <div style="padding:9px 12px;border-radius:8px;background:rgba(46,109,239,0.10);border:1px solid rgba(46,109,239,0.3);font-family:var(--font-mono);font-size:11px;color:#bfdbfe;" id="step3ExampleBox"></div>
+            <div style="padding:9px 12px;border-radius:8px;background:rgba(46,109,239,0.10);border:1px solid rgba(46,109,239,0.3);font-family:var(--font-mono);font-size:11px;color:#bfdbfe;word-break:break-word;" id="step3ExampleBox"></div>
           </div>
         </div>
       </div>
@@ -1575,14 +1642,39 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
       <canvas class="slide-bg-canvas" id="epilogueCanvas"></canvas>
       <div class="slide-scrim" style="background:radial-gradient(circle at 50% 50%, rgba(11,14,22,0.52) 0%, rgba(7,8,11,0.95) 75%);"></div>
       <div class="slide-inner epilogue-center">
-        <div data-stagger="1" data-ferrinho="comemorando" data-size="88"></div>
+        <div data-stagger="1" class="bot-float" aria-hidden="true">
+          <svg viewBox="0 0 96 96" width="84" height="84" role="img" aria-label="Robô construtor da oficina">
+            <defs>
+              <linearGradient id="botShell" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stop-color="#f8fafc"/>
+                <stop offset="100%" stop-color="#cbd5e1"/>
+              </linearGradient>
+              <linearGradient id="botGlow" x1="0" y1="0" x2="1" y2="1">
+                <stop offset="0%" stop-color="#2e6def"/>
+                <stop offset="100%" stop-color="#34d399"/>
+              </linearGradient>
+            </defs>
+            <circle cx="48" cy="48" r="44" fill="rgba(46,109,239,0.12)" stroke="url(#botGlow)" stroke-width="2" stroke-dasharray="5 4"/>
+            <line x1="48" y1="14" x2="48" y2="25" stroke="#34d399" stroke-width="3.5" stroke-linecap="round"/>
+            <circle cx="48" cy="12" r="4.5" fill="#34d399"/>
+            <rect x="20" y="25" width="56" height="40" rx="18" fill="url(#botShell)" stroke="#2e6def" stroke-width="2.5"/>
+            <rect x="14" y="38" width="6" height="14" rx="3" fill="#2e6def"/>
+            <rect x="76" y="38" width="6" height="14" rx="3" fill="#2e6def"/>
+            <rect x="28" y="33" width="40" height="22" rx="10" fill="#0d1320"/>
+            <circle cx="39" cy="44" r="3.6" fill="#34d399"/>
+            <circle cx="57" cy="44" r="3.6" fill="#34d399"/>
+            <path d="M43 50q5 4 10 0" stroke="#34d399" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <rect x="34" y="68" width="28" height="11" rx="5.5" fill="#2e6def"/>
+            <circle cx="48" cy="73.5" r="2.5" fill="#ff6b5e"/>
+          </svg>
+        </div>
         <div class="eyebrow" data-stagger="1">OPEN SOURCE · CLAUDE CODE · MIT</div>
-        <h2 class="s01-title" style="max-width:960px;font-size:clamp(34px,5vw,68px);" data-stagger="2">
+        <h2 class="s01-title" style="max-width:960px;font-size:clamp(30px,5vw,66px);" data-stagger="2">
           VOCÊ NÃO PRECISA DE UM AGENTE QUE FAZ TUDO.
           <em>Precisa de um time que revisa bem — e do botão na sua mão.</em>
         </h2>
         <p class="s01-lead" style="max-width:680px;" data-stagger="3">
-          <strong>35 especialistas em 9 times</strong>, prontos para instalar em minutos e adaptar ao seu projeto. Teste no seu dia a dia e conte o que funcionou e o que faltou.
+          <strong>35 especialistas em 9 times</strong> (8 universais + 1 exemplo de domínio), prontos para instalar em minutos e adaptar ao seu projeto. Teste no seu dia a dia e conte o que funcionou e o que faltou.
         </p>
         <div style="display:flex;gap:8px;flex-wrap:wrap;justify-content:center;" data-stagger="3">
           <span class="badge mint">35 especialistas</span>
@@ -1641,7 +1733,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
       'use strict';
 
       /* ====================================================================
-         0. UTILITÁRIOS (TOAST + COPY + SVG OFICIAL DO FERRINHO)
+         0. UTILITÁRIOS (TOAST + COPY)
          ==================================================================== */
       let toastTimer = null;
       function showToast(msg) {
@@ -1649,7 +1741,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         el.textContent = msg;
         el.classList.add('show');
         clearTimeout(toastTimer);
-        toastTimer = setTimeout(() => el.classList.remove('show'), 2000);
+        toastTimer = setTimeout(() => el.classList.remove('show'), 2100);
       }
 
       function copyText(text, label = 'Copiado!') {
@@ -1667,46 +1759,27 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         document.body.removeChild(ta);
       }
 
-      function ferrinhoSVG(estado = 'animado', size = 72) {
-        const boca = estado === 'comemorando'
-          ? '<path d="M25 36q7 8 14 0z" fill="#fff"/>'
-          : '<path d="M25 37q7 7 14 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>';
-        const extra = estado === 'comemorando'
-          ? '<path d="M8 8l1.2 2.8L12 12l-2.8 1.2L8 16l-1.2-2.8L4 12l2.8-1.2zM56 6l1.2 2.8L60 10l-2.8 1.2L56 14l-1.2-2.8L52 10l2.8-1.2z" fill="var(--accent2)"/>'
-          : '<path d="M52 10l1.5 3.5L57 15l-3.5 1.5L52 20l-1.5-3.5L47 15l3.5-1.5z" fill="var(--accent2)"/>';
-        return `<svg class="mascote-${estado}" viewBox="0 0 64 64" width="${size}" height="${size}" role="img" aria-label="Ferrinho ${estado}">
-          <rect x="2" y="24" width="7" height="16" rx="3" fill="var(--accent2)"/>
-          <rect x="55" y="24" width="7" height="16" rx="3" fill="var(--accent2)"/>
-          <rect x="7" y="29" width="50" height="6" rx="3" fill="var(--accent2)" opacity=".55"/>
-          <rect x="12" y="14" width="40" height="36" rx="12" fill="var(--accent)"/>
-          <path d="M23 30q3-4 6 0M35 30q3-4 6 0" stroke="#fff" stroke-width="2.6" fill="none" stroke-linecap="round"/>
-          ${boca}${extra}</svg>`;
-      }
-      document.querySelectorAll('[data-ferrinho]').forEach(el => {
-        el.innerHTML = ferrinhoSVG(el.dataset.ferrinho, Number(el.dataset.size || 72));
-      });
-
       /* ====================================================================
          1. DADOS REAIS DO REPOSITÓRIO szottt/agentes-claude-kit (35 AGENTES)
          ==================================================================== */
       const TEAMS = {
-        design:      { label: 'Criação',      full: 'Creative Studio',       emoji: '🎨', perm: 'Somente leitura',       when: 'Antes de telas novas, cards, identidade ou mascote.', example: 'Use o creative-director para propor 3 conceitos do novo card de conquista.' },
+        design:      { label: 'Criação',      full: 'Creative Studio',        emoji: '🎨', perm: 'Somente leitura',       when: 'Antes de telas novas, cards, identidade visual ou peças compartilháveis.', example: 'Use o creative-director para propor 3 conceitos do novo card de conquista.' },
         ux:          { label: 'UX/UI',        full: 'UX/UI & Acessibilidade', emoji: '📱', perm: 'Somente leitura',       when: 'Ao desenhar fluxos, gestos mobile, modais e contraste AA.', example: 'Use o ux-lead e o mobile-ux para revisar o fluxo de cadastro com uma mão.' },
-        seguranca:   { label: 'Segurança',    full: 'Segurança & Banco',     emoji: '🔒', perm: 'Somente leitura',       when: 'Antes de login, permissões, migrations, RLS e backups.', example: 'Use o database-security para auditar as políticas RLS da migration nova.' },
-        dados:       { label: 'Dados',        full: 'Analytics & Dados',     emoji: '📊', perm: 'Somente leitura',       when: 'Antes de criar gráficos, métricas, agregações ou índices.', example: 'Use o analytics-architect para definir fórmula, fuso e regra k=5 do painel.' },
+        seguranca:   { label: 'Segurança',    full: 'Segurança & Banco',      emoji: '🔒', perm: 'Somente leitura',       when: 'Antes de login, permissões, migrations, RLS e backups.', example: 'Use o database-security para auditar as políticas RLS da migration nova.' },
+        dados:       { label: 'Dados',        full: 'Analytics & Dados',      emoji: '📊', perm: 'Somente leitura',       when: 'Antes de criar gráficos, métricas, agregações ou índices.', example: 'Use o analytics-architect para definir fórmula, fuso e regra k=5 do painel.' },
         conteudo:    { label: 'Conteúdo',     full: 'Conteúdo & Privacidade', emoji: '📝', perm: 'Somente leitura',       when: 'Ao escrever microcopy, erros, onboarding e termos.', example: 'Use o ux-writer e o product-consistency-reviewer na tela de assinatura.' },
-        engenharia:  { label: 'Engenharia',   full: 'Engenharia & Operação', emoji: '🛠️', perm: 'Somente leitura',       when: 'Antes de mexer em build, testes, deploy ou chamadas de IA.', example: 'Use o release-sre para revisar a ordem de banco, função e rollback.' },
-        produto:     { label: 'Produto',      full: 'Produto & Curadoria',   emoji: '📈', perm: 'Só leitura + 1 lista',  when: 'Ao planejar retenção, cobrança ou curadoria de catálogo.', example: 'Use o growth-monetization para criticar o funil de ativação com evidência.' },
-        treino:      { label: 'Treino',       full: 'Treino (Domínio)',      emoji: '🏋️', perm: 'Somente leitura',       when: 'Exemplo real de time vertical para regras de negócio específicas.', example: 'Use o training-safety-reviewer para revisar restrições e alertas da ficha.' },
-        homologacao: { label: 'Homologação',  full: 'Homologação (Portão)',  emoji: '✅', perm: 'Verificação local',     when: 'Antes de publicar: 6 checagens locais com prazo e evidência.', example: 'Rode homolog-seguranca e homolog-visual contra o ambiente local.' }
+        engenharia:  { label: 'Engenharia',   full: 'Engenharia & Operação',  emoji: '🛠️', perm: 'Somente leitura',       when: 'Antes de mexer em build, testes, deploy ou chamadas de IA.', example: 'Use o release-sre para revisar a ordem de banco, função e rollback.' },
+        produto:     { label: 'Produto',      full: 'Produto & Curadoria',    emoji: '📈', perm: 'Só leitura + 1 lista',  when: 'Ao planejar retenção, cobrança ou curadoria de catálogo.', example: 'Use o growth-monetization para criticar o funil de ativação com evidência.' },
+        treino:      { label: 'Domínio',      full: 'Domínio (Ex.: Treino)',  emoji: '📚', perm: 'Somente leitura',       when: 'Pacote opcional do kit mostrando como criar 6 especialistas verticais para um nicho.', example: 'Use os agentes do pacote treino como molde para montar o time do seu domínio.' },
+        homologacao: { label: 'Homologação',  full: 'Homologação (Portão)',   emoji: '✅', perm: 'Verificação local',     when: 'Antes de publicar: 6 checagens locais com prazo e evidência.', example: 'Rode homolog-seguranca e homolog-visual contra o ambiente local.' }
       };
 
       const AGENTS = [
         // Creative Studio (4)
         { pkg: 'design', name: 'creative-director', model: 'opus', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Lidera a visão criativa: interpreta o briefing, acha a oportunidade, cria 3 conceitos realmente diferentes, recomenda um e define quem chamar.' },
         { pkg: 'design', name: 'art-director', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Transforma o conceito em composição, tipografia, hierarquia, cor, proporções e profundidade — indo além de "caixa + borda + cartão".' },
-        { pkg: 'design', name: 'brand-designer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Levanta o que a marca já é (logo, cores reais, fontes, mascote, temas), aponta inconsistências e mantém o guia de identidade coerente.' },
-        { pkg: 'design', name: 'social-card-designer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Projeta peças compartilháveis e de conquista (stories 9:16, posts 4:5, medalhas, ranking, progresso) evoluindo o gerador existente.' },
+        { pkg: 'design', name: 'brand-designer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Levanta o que a marca já é (logo, cores reais, fontes, temas), aponta inconsistências e mantém o guia de identidade visual coerente.' },
+        { pkg: 'design', name: 'social-card-designer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Projeta peças compartilháveis e de conquista (stories 9:16, posts 4:5, selos, ranking, progresso) evoluindo o gerador existente.' },
         // UX/UI (3)
         { pkg: 'ux', name: 'ux-lead', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Acione antes de implementar: revisa fluxo, navegação, organização de telas, hierarquia de informação e se a solução está simples.' },
         { pkg: 'ux', name: 'mobile-ux', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Sênior em toque, uso com uma mão, teclado virtual, bottom sheets, áreas seguras, botão Voltar do Android, PWA e uso offline.' },
@@ -1732,13 +1805,13 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         // Produto (2)
         { pkg: 'produto', name: 'growth-monetization', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Retenção, funil, planos, preços, regras das lojas e compartilhamento — com regra fixa de ouvir evidência real e criticar ideias novas.' },
         { pkg: 'produto', name: 'video-curator', model: 'sonnet', perm: 'write', tools: 'Read, Grep, Glob, WebSearch, WebFetch, Bash, Write', desc: 'Propõe vídeos candidatos do YouTube verificando existência e embed. Não altera o app: grava apenas a lista de candidatos para aprovação.' },
-        // Treino (6)
-        { pkg: 'treino', name: 'training-exercise-curator', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Valida exercícios no catálogo oficial: nome, sinônimos, grupo muscular, equipamento, padrão de movimento e alternativas seguras.' },
-        { pkg: 'treino', name: 'training-knowledge-engineer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Planeja e revisa ingestão de referências, metadados, qualidade da fonte, deduplicação, indexação e rastreabilidade (RAG).' },
-        { pkg: 'treino', name: 'training-program-architect', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Desenha e revisa a estrutura de programas de treinamento (divisão, frequência, volume, intensidade, progressão) justificando cada decisão.' },
-        { pkg: 'treino', name: 'training-science-reviewer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Confere fundamentação científica de regras e propostas, separa evidência de opinião e nunca inventa estudos.' },
-        { pkg: 'treino', name: 'training-plan-validator', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Valida fichas contra regras documentadas e testáveis: frequência, duplicados, equilíbrio, volume, descanso, equipamentos e progressão.' },
-        { pkg: 'treino', name: 'training-safety-reviewer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Segurança de prescrição: avalia dor, lesão, restrições ou progressão agressiva e decide quando parar e exigir avaliação profissional.' },
+        // Domínio opcional no kit: treino (6)
+        { pkg: 'treino', name: 'training-exercise-curator', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: '[Pacote de domínio] Valida itens no catálogo oficial: nomes, sinônimos, categorias, equipamentos e alternativas seguras.' },
+        { pkg: 'treino', name: 'training-knowledge-engineer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: '[Pacote de domínio] Planeja ingestão de referências, metadados, qualidade da fonte, deduplicação, indexação e rastreabilidade (RAG).' },
+        { pkg: 'treino', name: 'training-program-architect', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: '[Pacote de domínio] Desenha e revisa a estrutura de programas (divisão, frequência, volume, intensidade, progressão) justificando cada decisão.' },
+        { pkg: 'treino', name: 'training-science-reviewer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: '[Pacote de domínio] Confere fundamentação científica de regras e propostas, separa evidência de opinião e nunca inventa estudos.' },
+        { pkg: 'treino', name: 'training-plan-validator', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: '[Pacote de domínio] Valida planos contra regras documentadas e testáveis (frequência, duplicados, equilíbrio, limites e progressão).' },
+        { pkg: 'treino', name: 'training-safety-reviewer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: '[Pacote de domínio] Revisor de segurança do domínio: avalia restrições ou riscos e decide quando parar e exigir avaliação profissional.' },
         // Homologação (6)
         { pkg: 'homologacao', name: 'homolog-seguranca', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Portão de segurança e LGPD no ambiente local: checa permissões, dados pessoais, CSP e aceites. Somente leitura no banco; nunca toca produção.' },
         { pkg: 'homologacao', name: 'homolog-exploratorio', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Usa o app local como cada perfil de usuário, seguindo roteiros e fugindo deles para descobrir falhas de fluxo reais.' },
@@ -1752,15 +1825,15 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
          2. NOTAS DO APRESENTADOR (POR SLIDE)
          ==================================================================== */
       const NOTES = [
-        '<span class="notes-tag" style="background:rgba(46,109,239,.22);color:#93c5fd;">Slide 01 · Abertura</span><br>Abra direto com a frase-chave: "35 especialistas opinam. Um só implementa." Explique que o kit nasceu na prática de manter um app real sozinho e agora está aberto no GitHub.',
+        '<span class="notes-tag" style="background:rgba(46,109,239,.22);color:#93c5fd;">Slide 01 · Abertura</span><br>Abra direto com a frase-chave: "35 especialistas opinam. Um só implementa." Explique que o kit nasceu na prática de construir software sozinho e agora está aberto no GitHub com 8 times universais + 1 exemplo de domínio.',
         '<span class="notes-tag" style="background:rgba(255,107,94,.22);color:#ff8a80;">Slide 02 · A Tese</span><br>Alterne os 3 modos na esquerda. O ponto mais forte para devs e tech leads é: restringir os especialistas a somente leitura elimina conflito de edição e aumenta radicalmente a confiança.',
         '<span class="notes-tag" style="background:rgba(52,211,153,.2);color:#34d399;">Slide 03 · Mapa da Oficina</span><br>Clique ao vivo em 2 ou 3 ilhas (ex.: Segurança, UX/UI, Homologação e o Botão Final). Mostre que os bilhetes convergem para o construtor central e nada sai sem passar pela cancela.',
         '<span class="notes-tag" style="background:rgba(92,184,255,.2);color:#7dd3fc;">Slide 04 · Catálogo Real</span><br>Mostre que não é conceito abstrato: os 35 agentes estão todos ali. Filtre por "Opus (4)" para mostrar onde vale gastar mais raciocínio (diretor de criação, banco, analytics e engenharia de dados).',
         '<span class="notes-tag" style="background:rgba(134,84,242,.22);color:#c4a3ff;">Slide 05 · Anatomia .md</span><br>Clique nas 6 regras à direita para iluminar o trecho exato no Markdown. Destaque o "cite arquivo:linha" e os níveis de confiança (Confirmada / Provável / Hipótese) que matam alarme falso.',
         '<span class="notes-tag" style="background:rgba(213,48,124,.22);color:#ffa3d6;">Slide 06 · Criação &amp; UX</span><br>Mostre por que exigir "3 conceitos realmente diferentes" tira a IA da resposta óbvia. Em seguida, UX e Mobile UX garantem que a ideia bonita funcione com o polegar no celular.',
-        '<span class="notes-tag" style="background:rgba(255,107,94,.22);color:#ff8a80;">Slide 07 · Caso Real Ilustrativo</span><br>O clímax técnico da palestra! Mostre o contraste "O que a tela via" vs "O que o banco devolvia" e clique em "Aplicar correção RLS" ao vivo. Reforce: esconder na tela não é controle de acesso.',
+        '<span class="notes-tag" style="background:rgba(255,107,94,.22);color:#ff8a80;">Slide 07 · Caso Real Ilustrativo</span><br>O clímax técnico da apresentação! Mostre o contraste "O que a tela via" vs "O que o banco devolvia" e clique em "Aplicar correção RLS" ao vivo. Reforce: esconder na tela não é controle de acesso.',
         '<span class="notes-tag" style="background:rgba(6,133,95,.25);color:#6ee7b7;">Slide 08 · Revisão Cruzada</span><br>Alterne as 3 lentes (Dados, Conteúdo e Produto) sobre a mesma tela fictícia e depois clique em "Ver versão corrigida". Mostra o valor de combinar olhares que normalmente se ignoram.',
-        '<span class="notes-tag" style="background:rgba(249,115,22,.22);color:#ffb27a;">Slide 09 · Engenharia &amp; Domínio</span><br>Mostre a separação entre os 4 agentes horizontais de engenharia e o exemplo do time de Treino. Alterne para Finanças ou Educação para provar que qualquer equipe cria seu próprio pacote de domínio.',
+        '<span class="notes-tag" style="background:rgba(249,115,22,.22);color:#ffb27a;">Slide 09 · Engenharia &amp; Domínio</span><br>Mostre a separação entre os 4 agentes horizontais de engenharia e como montar um time vertical de 6 especialistas para qualquer negócio (Finanças, Educação ou o exemplo opcional do kit).',
         '<span class="notes-tag" style="background:rgba(255,107,94,.22);color:#ff8a80;">Slide 10 · Cancela de Homologação</span><br>Rode primeiro o cenário "Falha crítica" para mostrar a cancela travada e o botão humano bloqueado. Depois troque para "Tudo verde" e rode de novo até levantar a cancela e liberar o botão.',
         '<span class="notes-tag" style="background:rgba(46,109,239,.22);color:#93c5fd;">Slide 11 · Orquestração</span><br>Quebre o mito de que "ter 35 agentes deixa tudo lento". Clique em "Melhorar texto de erro" (só 1 agente) e depois em "Nova tabela" (3 agentes em 2 momentos).',
         '<span class="notes-tag" style="background:rgba(52,211,153,.2);color:#34d399;">Slide 12 · Instalar Agora</span><br>Mostre o montador ao vivo: marque pacotes, clique em Copiar comandos e destaque o Passo 2 — o prompt pronto que faz o próprio Claude preencher os marcadores [ENTRE COLCHETES].',
@@ -1830,7 +1903,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         actBannerTitle.textContent = name;
         actBanner.classList.add('show');
         clearTimeout(bannerTimer);
-        bannerTimer = setTimeout(() => actBanner.classList.remove('show'), 740);
+        bannerTimer = setTimeout(() => actBanner.classList.remove('show'), 720);
       }
 
       function goTo(index, opts = {}) {
@@ -1842,7 +1915,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         if (prevEl !== nextEl) {
           prevEl.classList.remove('active');
           prevEl.classList.add('leaving');
-          setTimeout(() => prevEl.classList.remove('leaving'), 620);
+          setTimeout(() => prevEl.classList.remove('leaving'), 600);
         }
         nextEl.classList.add('active');
         nextEl.scrollTop = 0;
@@ -1923,7 +1996,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
 
       window.addEventListener('wheel', e => {
         if (overviewModal.classList.contains('open') || wheelLock || Math.abs(e.deltaY) < 30) return;
-        if (window.innerWidth <= 980) return;
+        if (window.innerWidth <= 980 || window.innerHeight <= 700) return;
         const scroller = e.target.closest('.scroll-region, .code-box');
         if (scroller && scroller.scrollHeight > scroller.clientHeight + 4) {
           const atTop = scroller.scrollTop <= 1 && e.deltaY < 0;
@@ -1940,7 +2013,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         const t = e.target;
         touchIgnore = overviewModal.classList.contains('open') ||
           notesDrawer.classList.contains('open') ||
-          Boolean(t && t.closest('input, textarea, button, a'));
+          Boolean(t && t.closest('input, textarea, button, a, .chip-bar, .oficina-mobile-bar, .code-box'));
         touchX = e.touches[0].clientX;
         touchY = e.touches[0].clientY;
       }, { passive: true });
@@ -1949,7 +2022,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         const dx = e.changedTouches[0].clientX - touchX;
         const dy = e.changedTouches[0].clientY - touchY;
         touchX = touchY = null;
-        if (Math.abs(dx) > 56 && Math.abs(dx) > Math.abs(dy) * 1.5) goTo(current + (dx < 0 ? 1 : -1));
+        if (Math.abs(dx) > 58 && Math.abs(dx) > Math.abs(dy) * 1.6) goTo(current + (dx < 0 ? 1 : -1));
       }, { passive: true });
 
       const aura = document.getElementById('cursorAura');
@@ -1962,9 +2035,16 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
          4. TRILHA AMBIENTE SUTIL (WEB AUDIO API)
          ==================================================================== */
       let audioCtx = null, masterGain = null, audioOn = false;
+      function updateSoundLabel() {
+        const lbl = document.getElementById('soundLabel');
+        const narrow = window.innerWidth <= 420;
+        lbl.textContent = narrow ? (audioOn ? 'SOM ✓' : 'SOM') : (audioOn ? 'SOM: ON' : 'SOM: OFF');
+      }
+      window.addEventListener('resize', updateSoundLabel);
+      updateSoundLabel();
+
       function toggleAudio() {
         const btn = document.getElementById('btnSound');
-        const lbl = document.getElementById('soundLabel');
         if (!audioOn) {
           if (!audioCtx) {
             const AC = window.AudioContext || window.webkitAudioContext;
@@ -1984,11 +2064,12 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
           }
           if (audioCtx.state === 'suspended') audioCtx.resume();
           masterGain.gain.linearRampToValueAtTime(0.42, audioCtx.currentTime + 0.6);
-          audioOn = true; lbl.textContent = 'SOM: ON'; btn.classList.add('is-on');
+          audioOn = true; btn.classList.add('is-on');
         } else {
           if (masterGain && audioCtx) masterGain.gain.linearRampToValueAtTime(0.0001, audioCtx.currentTime + 0.4);
-          audioOn = false; lbl.textContent = 'SOM: OFF'; btn.classList.remove('is-on');
+          audioOn = false; btn.classList.remove('is-on');
         }
+        updateSoundLabel();
       }
       document.getElementById('btnSound').addEventListener('click', toggleAudio);
 
@@ -2017,7 +2098,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
           ]
         },
         kit: {
-          badge: ['mint', 'MODELO DO KIT · TESTADO EM APP REAL'],
+          badge: ['mint', 'MODELO DO KIT · USADO NO DIA A DIA'],
           title: 'Consultores somente leitura + 1 implementador + você no botão',
           summary: 'Cada especialista analisa o código real com lente própria e devolve um parecer objetivo. O Claude principal junta tudo e implementa — e nada publica sem portão.',
           items: [
@@ -2033,7 +2114,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
         document.getElementById('thesisModeStage').innerHTML = `
           <div>
             <span class="badge ${d.badge[0]}">${d.badge[1]}</span>
-            <h3 style="font-family:var(--font-display);font-size:22px;text-transform:uppercase;margin:8px 0 4px;">${d.title}</h3>
+            <h3 style="font-family:var(--font-display);font-size:21px;text-transform:uppercase;margin:8px 0 4px;">${d.title}</h3>
             <p style="font-size:13px;color:var(--ink-secondary);line-height:1.48;">${d.summary}</p>
           </div>
           <ul class="mode-list">
@@ -2048,36 +2129,51 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
       renderThesis('kit');
 
       /* ====================================================================
-         6. SLIDE 03 · OFICINA INTERATIVA (11 HOTSPOTS CLICÁVEIS)
+         6. SLIDE 03 · OFICINA INTERATIVA (11 HOTSPOTS + BARRA MOBILE)
          ==================================================================== */
       const HOTSPOTS = [
-        { id: 'design',      label: 'Criação',          x: 28, y: 24, kind: 'team' },
-        { id: 'ux',          label: 'UX/UI',            x: 50, y: 19, kind: 'team' },
-        { id: 'seguranca',   label: 'Segurança',        x: 71, y: 24, kind: 'team' },
-        { id: 'dados',       label: 'Dados',            x: 20, y: 40, kind: 'team' },
-        { id: 'conteudo',    label: 'Conteúdo',         x: 79, y: 40, kind: 'team' },
-        { id: 'engenharia',  label: 'Engenharia',       x: 19, y: 59, kind: 'team' },
-        { id: 'produto',     label: 'Produto',          x: 81, y: 59, kind: 'team' },
-        { id: 'treino',      label: 'Treino',           x: 29, y: 78, kind: 'team' },
-        { id: 'homologacao', label: 'Homologação',      x: 71, y: 78, kind: 'team' },
-        { id: 'construtor',  label: 'Quem implementa',  x: 49, y: 58, kind: 'builder' },
-        { id: 'decisor',     label: 'Decisão final',    x: 76, y: 92, kind: 'human' }
+        { id: 'design',      num: '1', label: 'Criação',         x: 28, y: 29, kind: 'team' },
+        { id: 'ux',          num: '2', label: 'UX/UI',           x: 50, y: 23, kind: 'team' },
+        { id: 'seguranca',   num: '3', label: 'Segurança',       x: 72, y: 29, kind: 'team' },
+        { id: 'dados',       num: '4', label: 'Dados',           x: 18, y: 47, kind: 'team' },
+        { id: 'conteudo',    num: '5', label: 'Conteúdo',        x: 82, y: 47, kind: 'team' },
+        { id: 'engenharia',  num: '6', label: 'Engenharia',      x: 16, y: 67, kind: 'team' },
+        { id: 'produto',     num: '7', label: 'Produto',         x: 84, y: 67, kind: 'team' },
+        { id: 'treino',      num: '8', label: 'Domínio',         x: 26, y: 86, kind: 'team' },
+        { id: 'homologacao', num: '9', label: 'Homologação',     x: 75, y: 85, kind: 'team' },
+        { id: 'construtor',  num: '★', label: 'Quem implementa', x: 50, y: 69, kind: 'builder' },
+        { id: 'decisor',     num: '●', label: 'Decisão final',   x: 72, y: 94, kind: 'human' }
       ];
 
       const oficinaStage = document.getElementById('oficinaStage');
+      const oficinaMobileBar = document.getElementById('oficinaMobileBar');
       HOTSPOTS.forEach(h => {
         const btn = document.createElement('button');
         btn.className = `hotspot-pin ${h.kind === 'builder' ? 'is-builder' : h.kind === 'human' ? 'is-human' : ''}`;
         btn.style.left = h.x + '%';
         btn.style.top = h.y + '%';
         btn.dataset.hid = h.id;
-        btn.textContent = h.label;
+        btn.setAttribute('aria-label', h.label);
+        btn.innerHTML = `<span class="pin-label">${h.label}</span><span class="pin-num">${h.num}</span>`;
         btn.addEventListener('click', () => selectHotspot(h.id));
         oficinaStage.appendChild(btn);
+
+        const mbtn = document.createElement('button');
+        mbtn.className = 'mob-station-btn';
+        mbtn.dataset.hid = h.id;
+        mbtn.textContent = `${h.num} · ${h.label}`;
+        mbtn.addEventListener('click', () => selectHotspot(h.id));
+        oficinaMobileBar.appendChild(mbtn);
       });
 
       function selectHotspot(id) {
         oficinaStage.querySelectorAll('.hotspot-pin').forEach(p => p.classList.toggle('active', p.dataset.hid === id));
+        oficinaMobileBar.querySelectorAll('.mob-station-btn').forEach(p => {
+          const on = p.dataset.hid === id;
+          p.classList.toggle('active', on);
+          if (on && window.innerWidth <= 980) p.scrollIntoView({ behavior: 'smooth', inline: 'center', block: 'nearest' });
+        });
+
         const host = document.getElementById('oficinaInspector');
         if (id === 'construtor') {
           host.innerHTML = `
@@ -2085,8 +2181,8 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
               <span class="panel-title">Centro da Oficina</span>
               <span class="badge mint">ÚNICO COM FERRAMENTAS</span>
             </div>
-            <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;">Claude Principal (Implementador)</h3>
-            <p style="font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">É o único agente que edita código, cria migrations, escreve testes e junta as recomendações recebidas dos especialistas.</p>
+            <h3 style="font-family:var(--font-display);font-size:26px;text-transform:uppercase;">Claude Principal (Implementador)</h3>
+            <p style="font-size:13.3px;color:var(--ink-secondary);line-height:1.55;">É o único agente que edita código, cria migrations, escreve testes e junta as recomendações recebidas dos especialistas.</p>
             <div class="insight-card mint">
               <div class="insight-stat">Por que só um?</div>
               <div class="insight-title">Coerência arquitetural e rastreabilidade</div>
@@ -2105,8 +2201,8 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
               <span class="panel-title">Primeiro Plano · Botão Final</span>
               <span class="badge coral">AUTORIDADE HUMANA</span>
             </div>
-            <h3 style="font-family:var(--font-display);font-size:28px;text-transform:uppercase;">Você (Dono do Produto)</h3>
-            <p style="font-size:13.5px;color:var(--ink-secondary);line-height:1.55;">Recomendação de agente não é decisão aprovada. Cada especialista classifica problema, ganho, complexidade (P/M/G) e prioridade justamente para acelerar a <strong>sua</strong> escolha.</p>
+            <h3 style="font-family:var(--font-display);font-size:26px;text-transform:uppercase;">Você (Dono do Produto)</h3>
+            <p style="font-size:13.3px;color:var(--ink-secondary);line-height:1.55;">Recomendação de agente não é decisão aprovada. Cada especialista classifica problema, ganho, complexidade (P/M/G) e prioridade justamente para acelerar a <strong>sua</strong> escolha.</p>
             <div class="insight-card coral">
               <div class="insight-stat">Regra inviolável do kit</div>
               <div class="insight-title">Nenhum agente publica em produção</div>
@@ -2141,7 +2237,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
               </div>`).join('')}
           </div>
           <div style="display:flex;align-items:center;justify-content:space-between;gap:8px;padding:9px 11px;border-radius:8px;background:#080b12;border:1px solid var(--border-subtle);flex-wrap:wrap;">
-            <code style="font-family:var(--font-mono);font-size:11.5px;color:#6ee7b7;">${cmd}</code>
+            <code style="font-family:var(--font-mono);font-size:11.2px;color:#6ee7b7;word-break:break-all;">${cmd}</code>
             <button class="btn-copy" data-copy-inline="${cmd}">Copiar</button>
           </div>`;
         host.querySelector('[data-copy-inline]')?.addEventListener('click', e => copyText(e.target.dataset.copyInline, 'Comando copiado!'));
@@ -2151,7 +2247,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
       /* ====================================================================
          7. SLIDE 04 · CATÁLOGO EXPLORÁVEL DOS 35 AGENTES
          ==================================================================== */
-      let catTeam = 'all', catModel = 'all', catPerm = 'all', catQuery = '', catSelected = AGENTS[8].name; // database-security
+      let catTeam = 'all', catModel = 'all', catPerm = 'all', catQuery = '', catSelected = AGENTS[8].name;
 
       const teamChipsHost = document.getElementById('catalogTeamChips');
       [{ id: 'all', txt: 'Todos os 9 times (35)' }, ...Object.entries(TEAMS).map(([k, v]) => ({ id: k, txt: `${v.emoji} ${v.label} (${AGENTS.filter(a => a.pkg === k).length})` }))].forEach(c => {
@@ -2199,7 +2295,7 @@ Clique em "Rodar Homologação" para simular os 6 portões locais antes do botã
               <span class="panel-title">${t.emoji} ${t.full}</span>
               <span class="badge ${a.model === 'opus' ? 'purple' : a.model === 'haiku' ? 'mint' : 'slate'}">model: ${a.model}</span>
             </div>
-            <h3 style="font-family:var(--font-mono);font-size:19px;color:#fff;word-break:break-word;">${a.name}</h3>
+            <h3 style="font-family:var(--font-mono);font-size:18px;color:#fff;word-break:break-word;">${a.name}</h3>
             <div style="display:flex;gap:6px;flex-wrap:wrap;">
               <span class="badge ${permClass}">${permLabel}</span>
               <span class="badge">pacote: ${a.pkg}</span>
@@ -2210,7 +2306,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
           </div>
           <div style="display:flex;flex-direction:column;gap:7px;padding-top:10px;border-top:1px solid var(--border-subtle);">
             <div style="font-family:var(--font-mono);font-size:10px;color:var(--ink-muted);text-transform:uppercase;">Como chamar no Claude Code</div>
-            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;background:#080b12;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;">
+            <div style="display:flex;gap:8px;align-items:center;justify-content:space-between;flex-wrap:wrap;background:#080b12;border:1px solid var(--border-subtle);border-radius:8px;padding:8px 10px;">
               <span style="font-size:12px;color:#cbd5e1;">"${promptSample}"</span>
               <button class="btn-copy" id="btnCopyAgentCall">Copiar</button>
             </div>
@@ -2248,6 +2344,9 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
             catSelected = btn.dataset.aname;
             grid.querySelectorAll('.agent-card').forEach(x => x.classList.toggle('active', x.dataset.aname === catSelected));
             renderCatalogDetail(AGENTS.find(a => a.name === catSelected));
+            if (window.innerWidth <= 980) {
+              document.getElementById('catalogDetail').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+            }
           });
         });
         renderCatalogDetail(list.find(a => a.name === catSelected) || list[0]);
@@ -2356,9 +2455,9 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
       const BRIEFINGS = {
         card: {
           concepts: [
-            { name: 'Conceito A · Placar Minimal', rec: false, tag: 'NÚMERO PROTAGONISTA', desc: 'Tipografia gigante centralizada em fundo escuro limpo, foco no ganho percentual e assinatura discreta.', trade: 'Forte impacto em 1 segundo, mas menos contexto do que foi feito.' },
-            { name: 'Conceito B · Pôster Editorial ★', rec: true, tag: 'RECOMENDADO PELO DIRETOR', desc: 'Hierarquia de capa esportiva: conquista no topo, 3 métricas em grade limpa, mascote celebrando e privacidade ligada por padrão.', trade: 'Equilibra orgulho de compartilhar com leitura clara em 4:5 e 9:16.' },
-            { name: 'Conceito C · Ficha Técnica', rec: false, tag: 'RAIO-X COMPLETO', desc: 'Lista compacta estilo recibo/etiqueta técnica com todos os itens concluídos da sessão.', trade: 'Ótimo para detalhistas, porém denso demais para o primeiro impacto no Story.' }
+            { name: 'Conceito A · Placar Minimal', rec: false, tag: 'NÚMERO PROTAGONISTA', desc: 'Tipografia gigante centralizada em fundo escuro limpo, foco no marco alcançado e assinatura discreta da marca.', trade: 'Forte impacto em 1 segundo, mas menos contexto do que foi concluído.' },
+            { name: 'Conceito B · Pôster Editorial ★', rec: true, tag: 'RECOMENDADO PELO DIRETOR', desc: 'Hierarquia de capa editorial: conquista no topo, 3 métricas em grade limpa, identidade visual consistente e privacidade ligada por padrão.', trade: 'Equilibra orgulho de compartilhar com leitura clara em 4:5 e 9:16.' },
+            { name: 'Conceito C · Resumo Técnico', rec: false, tag: 'RAIO-X COMPLETO', desc: 'Lista compacta estilo recibo técnico com todos os itens concluídos da sessão em fonte monoespaçada.', trade: 'Ótimo para detalhistas, porém denso demais para o primeiro impacto no Story.' }
           ],
           handoff: [
             ['art-director', 'Define grid 1080×1350 e 1080×1920, área segura do Story e contraste do número protagonista.'],
@@ -2368,9 +2467,9 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
         },
         signup: {
           concepts: [
-            { name: 'Conceito A · Formulário Único', rec: false, tag: 'CLÁSSICO', desc: 'Todos os 7 campos numa única página vertical com botão no rodapé.', trade: 'Gera sensação de burocracia e teclado encobre os campos de baixo.' },
+            { name: 'Conceito A · Formulário Único', rec: false, tag: 'CLÁSSICO', desc: 'Todos os 7 campos numa única página vertical com botão de envio no rodapé.', trade: 'Gera sensação de burocracia e teclado encobre os campos de baixo.' },
             { name: 'Conceito B · Entrada em 2 Passos ★', rec: true, tag: 'RECOMENDADO PELO UX-LEAD', desc: 'Passo 1: só conta (Google ou e-mail). Passo 2: perfil opcional já dentro do app, sem bloquear o primeiro valor.', trade: 'Reduz abandono no celular e mantém ação principal sempre na zona do polegar.' },
-            { name: 'Conceito C · Chat Conversacional', rec: false, tag: 'GUIADO', desc: 'Perguntas uma a uma em formato de conversa com o mascote.', trade: 'Divertido na primeira vez, mas lento para quem só quer entrar rápido.' }
+            { name: 'Conceito C · Fluxo Conversacional', rec: false, tag: 'GUIADO', desc: 'Perguntas uma a uma em formato de passo a passo conversacional.', trade: 'Amigável na primeira vez, mas lento para quem só quer entrar rápido.' }
           ],
           handoff: [
             ['ux-lead', 'Corta 4 campos desnecessários da entrada e adia preferências para depois do primeiro uso.'],
@@ -2409,7 +2508,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
       renderBriefing();
 
       /* ====================================================================
-         10. SLIDE 07 · CASO REAL DE SEGURANÇA (INTERATIVO)
+         10. SLIDE 07 · CASO REAL DE SEGURANÇA (INTERATIVO E GENÉRICO)
          ==================================================================== */
       let secFixed = false;
       document.getElementById('secViewGroup').addEventListener('click', e => {
@@ -2427,19 +2526,19 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
         const btn = document.getElementById('btnToggleSecFix');
         if (secFixed) {
           row.className = 'sec-db-row blocked';
-          row.innerHTML = '<span>Força 3x</span><span>bloqueado pela RLS ✓</span>';
+          row.innerHTML = '<span>Plano extra</span><span>bloqueado pela RLS ✓</span>';
           badge.className = 'badge mint';
           badge.textContent = '0 LINHAS VAZADAS · TESTE OK';
           note.style.color = '#6ee7b7';
-          note.textContent = 'Corrigido na migration RLS + teste negativo pgTAP confirmando que outro profissional nunca lê esta linha.';
+          note.textContent = 'Corrigido na migration RLS + teste negativo no banco confirmando que outro profissional nunca lê esta linha.';
           btn.textContent = '↺ Voltar ao cenário vulnerável';
         } else {
           row.className = 'sec-db-row leak';
-          row.innerHTML = '<span>Força 3x</span><span>outro profissional ⚠</span>';
+          row.innerHTML = '<span>Plano extra</span><span>outro profissional ⚠</span>';
           badge.className = 'badge coral';
           badge.textContent = '1 LINHA VAZADA';
           note.style.color = '#94a3b8';
-          note.textContent = 'Motivo: política RLS conferia vínculo com o aluno, sem checar se o autor era o próprio profissional ou o aluno.';
+          note.textContent = 'Motivo: política RLS conferia vínculo com o cliente, sem checar se o autor era o próprio profissional ou o cliente.';
           btn.textContent = 'Aplicar correção RLS + rodar teste negativo';
         }
       });
@@ -2485,7 +2584,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
             <div class="insight-text">${txt}</div>
           </div>`).join('') + `
           <div style="font-family:var(--font-mono);font-size:11px;color:var(--ink-muted);margin-top:auto;">
-            Clique em "Ver versão corrigida" à esquerda para aplicar os 3 pareceres juntos.
+            Toque em "Ver versão corrigida" para aplicar os 3 pareceres juntos.
           </div>`;
       }
       document.getElementById('lensGroup').addEventListener('click', e => {
@@ -2510,17 +2609,9 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
       renderLens();
 
       /* ====================================================================
-         12. SLIDE 09 · ADAPTAÇÃO DE TIME DE DOMÍNIO
+         12. SLIDE 09 · ADAPTAÇÃO DE TIME DE DOMÍNIO (NEUTRO POR PADRÃO)
          ==================================================================== */
       const DOMAINS = {
-        treino: [
-          ['training-exercise-curator', 'Catálogo oficial, nomes e sinônimos de exercícios — nunca troca nome sozinho.'],
-          ['training-knowledge-engineer', 'Ingestão e rastreabilidade de referências (separa ciência, programa e opinião).'],
-          ['training-program-architect', 'Estrutura de divisão semanal, volume e progressão, explicando cada decisão.'],
-          ['training-science-reviewer', 'Confere evidência científica sem nunca inventar estudo.'],
-          ['training-plan-validator', 'Valida ficha contra regras testáveis (duplicados, descanso, equipamento).'],
-          ['training-safety-reviewer', 'Detecta dor/lesão/risco e define quando parar e pedir profissional.']
-        ],
         fin: [
           ['catalog-product-curator', 'Catálogo de produtos financeiros, siglas, taxas oficiais e termos regulatórios.'],
           ['regulatory-knowledge-engineer', 'Indexa normas (Bacen/CVM) com data de vigência e rastreabilidade.'],
@@ -2536,6 +2627,14 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
           ['pedagogy-science-reviewer', 'Confere alinhamento pedagógico separando evidência de modismo.'],
           ['assessment-validator', 'Valida questões contra gabarito, nível de dificuldade e duplicatas.'],
           ['student-safety-reviewer', 'Protege menores, linguagem adequada à faixa etária e acessibilidade.']
+        ],
+        treino: [
+          ['training-exercise-curator', 'Catálogo oficial, nomes e sinônimos — nunca altera nomenclatura sozinho.'],
+          ['training-knowledge-engineer', 'Ingestão e rastreabilidade de referências (separa ciência, programa e opinião).'],
+          ['training-program-architect', 'Estrutura divisão, volume e progressão, explicando cada decisão.'],
+          ['training-science-reviewer', 'Confere evidência científica sem nunca inventar estudo.'],
+          ['training-plan-validator', 'Valida planos contra regras testáveis (duplicados, descanso, equilíbrio).'],
+          ['training-safety-reviewer', 'Detecta restrições/risco e define quando parar e pedir profissional.']
         ]
       };
       function renderDomain(key) {
@@ -2550,23 +2649,23 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
         document.querySelectorAll('#domainAdapterGroup .toggle-btn').forEach(x => x.classList.toggle('active', x === b));
         renderDomain(b.dataset.dom);
       });
-      renderDomain('treino');
+      renderDomain('fin');
 
       /* ====================================================================
          13. SLIDE 10 · SIMULADOR DA CANCELA DE HOMOLOGAÇÃO
          ==================================================================== */
       const HOMOLOG_ITEMS = [
-        { name: 'homolog-seguranca',    model: 'sonnet', okMsg: 'RLS, LGPD, CSP e aceites ok no ambiente local.', failMsg: 'FALHA CRÍTICA: SELECT em fichas sem filtro de autor.' },
+        { name: 'homolog-seguranca',    model: 'sonnet', okMsg: 'RLS, LGPD, CSP e aceites ok no ambiente local.', failMsg: 'FALHA CRÍTICA: SELECT em registros sem filtro de autor.' },
         { name: 'homolog-exploratorio', model: 'sonnet', okMsg: 'Fluxos dos perfis testados sem quebra ou travamento.', failMsg: 'Aguardando correção do portão de segurança.' },
         { name: 'homolog-visual',       model: 'haiku',  okMsg: 'Prints em 360px/1280px e temas sem regressão visual.', failMsg: 'Sem regressão visual (prints comparados).' },
         { name: 'homolog-desempenho',   model: 'sonnet', okMsg: 'Abertura 3G dentro da meta e offline operacional.', failMsg: 'Abertura e offline dentro das metas.' },
         { name: 'homolog-lojas',        model: 'haiku',  okMsg: 'Checklists Play Store / App Store conformes.', failMsg: 'Checklist de lojas conforme.' },
         { name: 'homolog-apk',          model: 'haiku',  okMsg: 'Botão Voltar, teclado, notch e share validados.', failMsg: 'Gestos e Android validados.' }
       ];
-      let homologScenario = 'fail', homologRunning = false, homologTimers = [];
+      let homologScenario = 'fail', homologTimers = [];
 
       function resetHomologUI() {
-        homologTimers.forEach(clearTimeout); homologTimers = []; homologRunning = false;
+        homologTimers.forEach(clearTimeout); homologTimers = [];
         document.getElementById('homologStepsGrid').innerHTML = HOMOLOG_ITEMS.map((it, idx) => `
           <div class="homolog-step" id="hstep-${idx}">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:6px;">
@@ -2584,7 +2683,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
         gb.className = 'badge slate'; gb.textContent = 'AGUARDANDO RODADA';
         hb.className = 'decision-btn-demo locked'; hb.disabled = true; hb.textContent = '🔒 Botão Humano: Publicar bloqueado';
         document.getElementById('homologStatusTxt').textContent = 'Pronto para simular a rodada local';
-        document.getElementById('gateLogBox').textContent = '$ git diff --stat main...HEAD\nClique em "Rodar Homologação" para simular os 6 portões locais.';
+        document.getElementById('gateLogBox').textContent = '$ git diff --stat main...HEAD\nToque em "Rodar Homologação" para simular os 6 portões locais.';
       }
       resetHomologUI();
 
@@ -2597,7 +2696,6 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
 
       document.getElementById('btnRunHomolog').addEventListener('click', () => {
         resetHomologUI();
-        homologRunning = true;
         const log = document.getElementById('gateLogBox');
         const status = document.getElementById('homologStatusTxt');
         log.textContent = '$ git diff --stat main...HEAD\n→ Iniciando rodada local (teto: 5 min / 20 chamadas por agente)...';
@@ -2608,7 +2706,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
             const el = document.getElementById(`hstep-${idx}`);
             el.classList.add('running');
             document.getElementById(`hmsg-${idx}`).textContent = 'Verificando checklist local...';
-          }, idx * 340);
+          }, idx * 320);
 
           const t2 = setTimeout(() => {
             const el = document.getElementById(`hstep-${idx}`);
@@ -2619,7 +2717,6 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
             log.textContent += `\n[${isFail ? 'FALHA' : ' OK  '}] ${it.name}`;
 
             if (idx === HOMOLOG_ITEMS.length - 1) {
-              homologRunning = false;
               const bv = document.getElementById('barrierVisual');
               const st = document.getElementById('gateStamp');
               const gb = document.getElementById('gateStateBadge');
@@ -2640,7 +2737,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
                 log.textContent += '\n\n✅ Carimbo APROVADO! Botão humano liberado.';
               }
             }
-          }, idx * 340 + 260);
+          }, idx * 320 + 240);
           homologTimers.push(t1, t2);
         });
       });
@@ -2783,7 +2880,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
         const p = b.dataset.kpreset;
         document.querySelectorAll('#kitPresetGroup .toggle-btn').forEach(x => x.classList.toggle('active', x === b));
         if (p === 'starter') selectedPkgs = new Set(['ux', 'design', 'seguranca']);
-        else if (p === 'web') selectedPkgs = new Set(['ux', 'design', 'seguranca', 'conteudo', 'dados', 'engenharia', 'homologacao']);
+        else if (p === 'universal') selectedPkgs = new Set(['ux', 'design', 'seguranca', 'conteudo', 'dados', 'engenharia', 'produto', 'homologacao']);
         else selectedPkgs = new Set(PKG_ORDER);
         renderKitBuilder();
       });
