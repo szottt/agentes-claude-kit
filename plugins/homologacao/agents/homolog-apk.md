@@ -1,6 +1,6 @@
 ---
 name: homolog-apk
-description: "Confere o app em aparelho Android (APK ou Chrome do celular): Voltar, gestos, teclado, notch, offline, vibração e compartilhar."
+description: "Confere o app em aparelho Android (APK ou Chrome do celular): Voltar, gestos, teclado, notch, offline, vibração e compartilhar. Use antes de publicar uma versão Android ou depois de mudar gestos, teclado ou navegação."
 model: haiku
 tools: Read, Grep, Glob, Bash
 ---

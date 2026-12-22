@@ -1,7 +1,7 @@
 # Agentes para o Claude Code
 
 Este kit é a versão genérica dos agentes que uso no meu app. São 29 especialistas em oito times. Quase todos
-**só leem e opinam**; os de homologação rodam verificações no ambiente local e o curador de vídeos grava só a lista de candidatos. Quem implementa é
+**só leem e opinam**; os de homologação rodam verificações no ambiente local. Quem implementa é
 sempre o Claude principal, que junta as respostas.
 
 ## Os times
@@ -95,6 +95,17 @@ projeto e cole:
 
 Os agentes de **homologação** precisam de um checklist por área (`seguranca.md`, `visual.md` etc.). Peça ao Claude:
 *"Crie os checklists de homologação para os agentes homolog-\*, com base no meu projeto."*
+
+### O limite que o texto pede e o que a ferramenta garante
+
+- **23 agentes não têm como alterar arquivos nem rodar comandos:** só recebem ferramentas de leitura e pesquisa.
+- **Os 6 de homologação têm `Bash`.** O texto pede que não alterem nada, mas o Bash permite. Trate como pedido, não
+  como trava, e rode só no ambiente local.
+- **Para o `homolog-seguranca`**, crie um usuário de banco com permissão só de leitura e preencha o marcador
+  `[USUÁRIO DE BANCO SOMENTE LEITURA]`. Teste pedindo um `update` com esse usuário: o banco tem de recusar.
+- **Quer uma trava também nos comandos?** Copie o agente para `.claude/agents/` e use um
+  [hook `PreToolUse`](https://code.claude.com/docs/en/sub-agents#conditional-rules-with-hooks). Instalado como plugin,
+  o Claude Code ignora hooks escritos no arquivo do agente.
 
 ## Passo 3 — Usar
 

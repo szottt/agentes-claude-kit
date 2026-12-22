@@ -1,6 +1,6 @@
 ---
 name: homolog-visual
-description: "Confere as telas em várias larguras, motores (Chromium/WebKit) e temas, comparando prints com a rodada anterior."
+description: "Confere as telas em várias larguras, motores (Chromium/WebKit) e temas, comparando prints com a rodada anterior. Use antes de publicar uma mudança de tela, estilo ou tema."
 model: haiku
 tools: Read, Grep, Glob, Bash
 ---

@@ -1017,7 +1017,7 @@
             <div class="s01-kpis" data-stagger="3">
               <div class="s01-kpi"><strong data-count-to="29">29</strong><span>Especialistas</span></div>
               <div class="s01-kpi"><strong data-count-to="8">8</strong><span>Times / Plugins</span></div>
-              <div class="s01-kpi"><strong data-count-to="22">22</strong><span>Só leitura</span></div>
+              <div class="s01-kpi"><strong data-count-to="23">23</strong><span>Só leitura</span></div>
               <div class="s01-kpi"><strong style="color:var(--c-coral);" data-count-to="1">1</strong><span>Decisor humano</span></div>
             </div>
             <div class="s01-actions" data-stagger="4">
@@ -1060,7 +1060,7 @@
           </div>
           <div class="header-kpi">
             <div class="header-kpi-val">80%</div>
-            <div class="header-kpi-lbl">22 de 29 só leem</div>
+            <div class="header-kpi-lbl">23 de 29 só leem</div>
           </div>
         </div>
 
@@ -1162,9 +1162,8 @@
           </div>
           <div class="toggle-group" id="catalogPermFilter">
             <button class="toggle-btn active" data-perm="all">Qualquer acesso</button>
-            <button class="toggle-btn" data-perm="ro">Só leitura (22)</button>
+            <button class="toggle-btn" data-perm="ro">Só leitura (23)</button>
             <button class="toggle-btn" data-perm="local">Local / Bash (6)</button>
-            <button class="toggle-btn" data-perm="write">Lista (1)</button>
           </div>
         </div>
 
@@ -1767,7 +1766,7 @@ Toque em "Rodar Homologação" para simular os 6 portões locais antes do botão
         dados:       { label: 'Dados',        full: 'Analytics & Dados',      emoji: '📊', perm: 'Somente leitura',       when: 'Antes de criar gráficos, métricas, agregações ou índices.', example: 'Use o analytics-architect para definir fórmula, fuso e regra k=5 do painel.' },
         conteudo:    { label: 'Conteúdo',     full: 'Conteúdo & Privacidade', emoji: '📝', perm: 'Somente leitura',       when: 'Ao escrever microcopy, erros, onboarding e termos.', example: 'Use o ux-writer e o product-consistency-reviewer na tela de assinatura.' },
         engenharia:  { label: 'Engenharia',   full: 'Engenharia & Operação',  emoji: '🛠️', perm: 'Somente leitura',       when: 'Antes de mexer em build, testes, deploy ou chamadas de IA.', example: 'Use o release-sre para revisar a ordem de banco, função e rollback.' },
-        produto:     { label: 'Produto',      full: 'Produto & Curadoria',    emoji: '📈', perm: 'Só leitura + 1 lista',  when: 'Ao planejar retenção, cobrança ou curadoria de catálogo.', example: 'Use o growth-monetization para criticar o funil de ativação com evidência.' },
+        produto:     { label: 'Produto',      full: 'Produto & Curadoria',    emoji: '📈', perm: 'Somente leitura',       when: 'Ao planejar retenção, cobrança ou curadoria de catálogo.', example: 'Use o growth-monetization para criticar o funil de ativação com evidência.' },
         homologacao: { label: 'Homologação',  full: 'Homologação (Portão)',   emoji: '✅', perm: 'Verificação local',     when: 'Antes de publicar: 6 checagens locais com prazo e evidência.', example: 'Rode homolog-seguranca e homolog-visual contra o ambiente local.' }
       };
 
@@ -1801,9 +1800,9 @@ Toque em "Rodar Homologação" para simular os 6 portões locais antes do botão
         { pkg: 'engenharia', name: 'ai-ops-reviewer', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Confiabilidade e custo de IA: função de servidor, prompts, JSON Schema, provedores, modo sem IA, cotas, concorrência e privacidade.' },
         // Produto (2)
         { pkg: 'produto', name: 'growth-monetization', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob', desc: 'Retenção, funil, planos, preços, regras das lojas e compartilhamento — com regra fixa de ouvir evidência real e criticar ideias novas.' },
-        { pkg: 'produto', name: 'video-curator', model: 'sonnet', perm: 'write', tools: 'Read, Grep, Glob, WebSearch, WebFetch, Bash, Write', desc: 'Propõe vídeos candidatos do YouTube verificando existência e embed. Não altera o app: grava apenas a lista de candidatos para aprovação.' },
+        { pkg: 'produto', name: 'video-curator', model: 'sonnet', perm: 'ro', tools: 'Read, Grep, Glob, WebSearch, WebFetch', desc: 'Propõe vídeos candidatos do YouTube verificando existência e embed. Não grava nada: devolve a lista de candidatos para aprovação.' },
         // Homologação (6)
-        { pkg: 'homologacao', name: 'homolog-seguranca', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Portão de segurança e LGPD no ambiente local: checa permissões, dados pessoais, CSP e aceites. Somente leitura no banco; nunca toca produção.' },
+        { pkg: 'homologacao', name: 'homolog-seguranca', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Portão de segurança e LGPD no ambiente local: checa permissões, dados pessoais, CSP e aceites. Consulta o banco local com usuário só de leitura; nunca toca produção.' },
         { pkg: 'homologacao', name: 'homolog-exploratorio', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Usa o app local como cada perfil de usuário, seguindo roteiros e fugindo deles para descobrir falhas de fluxo reais.' },
         { pkg: 'homologacao', name: 'homolog-visual', model: 'haiku', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Captura e compara prints em várias larguras, motores (Chromium/WebKit) e temas contra a rodada anterior.' },
         { pkg: 'homologacao', name: 'homolog-desempenho', model: 'sonnet', perm: 'local', tools: 'Read, Grep, Glob, Bash', desc: 'Mede tempo de abertura em rede lenta, comportamento offline, peso dos assets e travamentos no app local frente às metas.' },
@@ -2092,7 +2091,7 @@ Toque em "Rodar Homologação" para simular os 6 portões locais antes do botão
           title: 'Consultores somente leitura + 1 implementador + você no botão',
           summary: 'Cada especialista analisa o código real com lente própria e devolve um parecer objetivo. O Claude principal junta tudo e implementa — e nada publica sem portão.',
           items: [
-            ['✓', '#34d399', '<strong>22 agentes só leitura:</strong> foco total em pensar, achar falhas e citar <code>arquivo:linha</code> sem risco de quebrar nada.'],
+            ['✓', '#34d399', '<strong>23 agentes só leitura:</strong> foco total em pensar, achar falhas e citar <code>arquivo:linha</code> sem risco de quebrar nada.'],
             ['✓', '#34d399', '<strong>1 único implementador:</strong> o Claude principal consolida recomendações e mantém o código coerente.'],
             ['✓', '#34d399', '<strong>6 agentes de homologação + você:</strong> checagem local com prazo antes do seu clique final de publicar.']
           ]
@@ -2275,7 +2274,7 @@ Toque em "Rodar Homologação" para simular os 6 portões locais antes do botão
           return;
         }
         const t = TEAMS[a.pkg];
-        const permLabel = a.perm === 'ro' ? 'Somente leitura' : a.perm === 'local' ? 'Verificação local (Bash)' : 'Grava só lista de candidatos';
+        const permLabel = a.perm === 'ro' ? 'Somente leitura' : 'Verificação local (Bash)';
         const permClass = a.perm === 'ro' ? 'mint' : a.perm === 'local' ? 'coral' : 'warn';
         const promptSample = `Use o ${a.name} para revisar esta mudança antes de implementar.`;
         host.innerHTML = `
@@ -2390,7 +2389,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
           ['', '---'],
           ['', '1. Leia [PASTA DE CHECKLISTS]/seguranca.md item por item.'],
           ['ro', '2. Trabalhe somente contra o ambiente local. Nunca produção.'],
-          ['ro', '3. Somente leitura no banco (SELECT); nunca altere dados.'],
+          ['ro', '3. Bash só para git e SELECT, com usuário de banco só de leitura.'],
           ['cite', '4. Marque ok / falha / atenção com evidência (arquivo:linha).'],
           ['pmg', '5. Relatório curto. Não corrija nada: quem corrige é o principal.'],
           ['conf', '## Prazo: 5 minutos, até 20 chamadas de ferramenta'],
@@ -2554,7 +2553,7 @@ plugin: /plugin install ${a.pkg}@agentes-claude-kit</div>
           zone: 'zoneProduto',
           cards: [
             ['growth-monetization', 'warn', 'Crítica sem dark pattern', 'Notificação baseada em culpa ("Você falhou!") derruba retenção de longo prazo. O agente questiona ideias novas sem evidência de usuário real e propõe estímulo positivo.'],
-            ['video-curator', 'slate', 'Curadoria com aprovação humana', 'Único agente de produto com permissão Write — e grava apenas a lista de candidatos verificados, nunca altera o app direto.']
+            ['video-curator', 'slate', 'Curadoria com aprovação humana', 'Pesquisa, confere se cada vídeo existe e pode ser incorporado e devolve a lista. Não grava arquivos: quem salva é o Claude principal, depois da sua aprovação.']
           ]
         }
       };

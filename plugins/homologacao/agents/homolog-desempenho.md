@@ -1,6 +1,6 @@
 ---
 name: homolog-desempenho
-description: "Mede tempo de abertura em redes lentas, uso offline, peso e travadas do app local e compara com as metas."
+description: "Mede tempo de abertura em redes lentas, uso offline, peso e travadas do app local e compara com as metas. Use antes de publicar mudança em carregamento, imagens, cache ou dependências."
 model: sonnet
 tools: Read, Grep, Glob, Bash
 ---

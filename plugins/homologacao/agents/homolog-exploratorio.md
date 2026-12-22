@@ -1,6 +1,6 @@
 ---
 name: homolog-exploratorio
-description: "Usa o app local como cada tipo de usuário ([PÚBLICOS]), seguindo roteiros e fugindo deles, e classifica problemas."
+description: "Usa o app local como cada tipo de usuário ([PÚBLICOS]), seguindo roteiros e fugindo deles, e classifica problemas. Use antes de publicar mudança de fluxo ou funcionalidade nova."
 model: sonnet
 tools: Read, Grep, Glob, Bash
 ---
